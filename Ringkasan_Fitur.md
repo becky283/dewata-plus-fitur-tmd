@@ -12,10 +12,10 @@ Fitur ini menempel pada aplikasi Trans Metro Dewata yang sudah ada. Warna, logo,
 | Path | Isi |
 | --- | --- |
 | `referensi_desain/` | Tangkapan layar aplikasi TMD (login, beranda, info rute) dan logo |
-| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Tanpa parameter: semua layar berjejer. `?s=1` sampai `?s=7`: satu layar statis untuk render PNG. `?app=1`: prototipe interaktif |
+| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Tanpa parameter: semua layar berjejer. `?s=1` sampai `?s=8`: satu layar statis untuk render PNG. `?app=1`: prototipe interaktif |
 | `index.html` | Membuka prototipe interaktif (dipakai Vercel) |
 | `sumber/aset/logo_tmd.png` | Logo TMD |
-| `layar/01` sampai `07_*.png` | PNG setiap layar, 1080 x 2340 px |
+| `layar/01` sampai `08_*.png` | PNG setiap layar, 1080 x 2340 px |
 | `layar/00_gabungan_layar_1_sampai_5.png` | Gambar gabungan untuk Subbab 3.2.2, 5940 x 2550 px |
 
 Cara render ulang PNG (Edge headless, skala 3):
@@ -32,13 +32,14 @@ Senin pagi pukul 08.20, warga di Ketewel mendapat peringatan bahwa Kawasan Ubung
 
 | No | Layar | Fitur brief | Isi utama |
 | --- | --- | --- | --- |
-| 1 | Beranda dengan kartu DEWATA+ | 4.1, 4.2 | Satu peringatan, status Kawasan Ubung dengan prakiraan dan keyakinan, bus berikutnya di halte terdekat, pintasan Akun Mobilitas |
+| 1 | Beranda dengan kartu DEWATA+ | 4.1, 4.2 | Fitur lama tetap tampil (Semua Bus, Info Rute, Bus Terdekat, AR Shelter, dan di prototipe juga Tiket LAIT, banner Kartu Tarif Khusus, FAQ, Rute Offline). Fitur baru diberi label DEWATA+: peringatan, status Kawasan Ubung dengan prakiraan dan keyakinan, bus berikutnya, Akun Mobilitas |
 | 2 | Sebelum Berangkat | 4.2 | Notifikasi prakiraan penuh, empat saran berurutan, catatan bahwa jalan permukiman dan penyangga tidak pernah disarankan |
 | 3 | Rencana Perjalanan | 4.3 | Pilihan F2 (tanpa kendaraan, ditaruh pertama) dan P&R PR1, rangkaian rumah sampai tujuan dengan bus berikutnya di setiap simpul, info bus terusan K4 Ekspres ke K3 dan pindah di Ubung |
 | 4 | Status Kawasan | 4.1 | Legenda tiga warna, Kawasan Ubung, Cokroaminoto, Gatsu Barat dengan prakiraan +30 dan +60 menit dan keyakinan, sisa petak PR1 dan PR2 |
 | 5 | Akun Mobilitas | 4.5 | Saldo, tap 90 menit aktif, riwayat hari ini dengan potongan P&R, batas biaya bulanan, kredit mobilitas pegawai, tarif khusus, riwayat perjalanan dan parkir |
 | 6 | Jadwal Tarif Parkir | 4.4 | Tingkat 1 berlaku, jadwal tingkat 2 dengan tanggal mulai dan tanggal pengumuman, perbandingan parkir 9 jam dengan ongkos TMD |
 | 7 | Dana Parkir untuk Bus | 4.6 | Retribusi parkir bulan ini dibanding kebutuhan layanan, enam layanan yang dibiayai dengan biaya per tahun, dua indikator gerbang A, catatan retribusi dan pajak parkir swasta |
+| 8 | Info Rute (fitur lama) | 4.3 | Daftar rute K1B sampai K6B seperti aplikasi asli, ditambah K4 Ekspres Terminal Batubulan ke Terminal Ubung berlabel BARU |
 
 Belum dibuat: mode wisatawan dan persetujuan pencatatan anonim (bagian lain dari 4.6).
 
