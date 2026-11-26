@@ -183,6 +183,14 @@
   .fab .close{position:absolute;top:-6px;right:-4px;width:22px;height:22px;border-radius:50%;background:#283039;color:#fff;font-size:14px;line-height:1;
               display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 0 2px #fff}
 
+  /* fitur lama yang tidak dibuka di prototipe: diburamkan dan diberi label */
+  body.app #layar1 [data-act="lama"]{position:relative}
+  body.app #layar1 [data-act="lama"] > *{filter:blur(2.5px);opacity:.55}
+  body.app #layar1 [data-act="lama"]::after{content:"Fitur yang sudah ada";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+     background:rgba(40,48,57,.88);color:#fff;font-size:11px;font-weight:600;padding:5px 10px;border-radius:20px;white-space:nowrap;pointer-events:none}
+  body.app #layar1 .qm [data-act="lama"]{color:var(--mute)}
+  body.app #layar1 .qm [data-act="lama"]::after{content:"Sudah ada";top:35px;font-size:9.5px;padding:3px 7px}
+
   /* pop-up bawah */
   .dim{position:absolute;inset:0;background:rgba(20,22,28,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
   .dim.show{opacity:1;pointer-events:auto}
