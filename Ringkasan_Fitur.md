@@ -12,7 +12,8 @@ Fitur ini menempel pada aplikasi Trans Metro Dewata yang sudah ada. Warna, logo,
 | Path | Isi |
 | --- | --- |
 | `referensi_desain/` | Tangkapan layar aplikasi TMD (login, beranda, info rute) dan logo |
-| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Buka di browser. Tambah `?s=1` sampai `?s=7` untuk satu layar |
+| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Tanpa parameter: semua layar berjejer. `?s=1` sampai `?s=7`: satu layar statis untuk render PNG. `?app=1`: prototipe interaktif |
+| `index.html` | Membuka prototipe interaktif (dipakai Vercel) |
 | `sumber/aset/logo_tmd.png` | Logo TMD |
 | `layar/01` sampai `07_*.png` | PNG setiap layar, 1080 x 2340 px |
 | `layar/00_gabungan_layar_1_sampai_5.png` | Gambar gabungan untuk Subbab 3.2.2, 5940 x 2550 px |
@@ -40,6 +41,12 @@ Senin pagi pukul 08.20, warga di Ketewel mendapat peringatan bahwa Kawasan Ubung
 | 7 | Dana Parkir untuk Bus | 4.6 | Retribusi parkir bulan ini dibanding kebutuhan layanan, enam layanan yang dibiayai dengan biaya per tahun, dua indikator gerbang A, catatan retribusi dan pajak parkir swasta |
 
 Belum dibuat: mode wisatawan dan persetujuan pencatatan anonim (bagian lain dari 4.6).
+
+## Prototipe interaktif
+
+Alur yang bisa diklik: notifikasi pagi muncul di Beranda, ketuk notifikasi atau tombol Lihat saran perjalanan untuk ke layar saran. Ketuk saran 1 atau 2 untuk membuka perencana dengan rute F2 atau P&R (tab bisa diganti). Kartu kawasan membuka Status Kawasan, Profil atau kartu Akun Mobilitas membuka akun dengan hitung mundur tap 90 menit yang berjalan. Jadwal Tarif Parkir punya tab motor dan mobil (mobil: tingkat 1 Rp3.000, Rp1.000, maks Rp20.000, 9 jam Rp11.000, tingkat 2 Rp4.000, Rp2.000, 9 jam Rp20.000, dari Tabel 4). Kartu tambahan di bawah Beranda dan Akun hanya tampil di prototipe, tidak di PNG.
+
+Rute F2 di prototipe: 08.23 berangkat, jalan 6 menit, F2 tiba 08.34, pindah di Terminal Batubulan 08.51, K4 Ekspres 08.53, tiba 09.15 (52 menit, Tabel 8, rincian ilustratif).
 
 ## Aturan yang dijaga
 

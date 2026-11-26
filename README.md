@@ -2,7 +2,8 @@
 
 Mockup fitur tambahan aplikasi TMD untuk solusi DEWATA+: status kawasan, peringatan sebelum berangkat dengan saran berurutan, perencana perjalanan terpadu, akun mobilitas dengan tarif terpadu, jadwal tarif parkir, dan transparansi dana parkir.
 
-- `sumber/layar_dewata_tmd.html` : sumber desain. Tambah `?s=1` sampai `?s=7` untuk satu layar.
+- Prototipe interaktif: buka `index.html` atau `sumber/layar_dewata_tmd.html?app=1`. Ketuk kartu, tombol, tab, dan panah kembali.
+- `sumber/layar_dewata_tmd.html` : sumber desain. Tambah `?s=1` sampai `?s=7` untuk satu layar statis.
 - `layar/` : PNG setiap layar (1080 x 2340 px) dan gambar gabungan.
 - `Ringkasan_Fitur.md` : daftar fitur dan sumber setiap angka.
 
