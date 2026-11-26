@@ -2,6 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F9FC">
 <meta name="author" content="Radithya">
 <title>Fitur DEWATA+ di Aplikasi Trans Metro Dewata</title>
 <!--
@@ -130,47 +132,69 @@
   .note{display:flex;gap:8px;font-size:11px;color:var(--ink-2);line-height:1.4;background:#F1F3F7;border-radius:10px;padding:9px 11px;margin:0 16px 10px}
   .note svg{flex:none;margin-top:1px}
 
+  .dplus{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--red);
+         background:#fff;border-radius:20px;padding:5px 10px;box-shadow:0 0 0 1px var(--red-100)}
+
   /* ===== mode prototipe interaktif (?app=1) ===== */
   .app-only{display:none}
   body.app .app-only{display:block}
-  body.app{display:block;padding:0;background:radial-gradient(1200px 600px at 30% 0%,#FDEFF1 0%,#EEF1F6 60%);min-height:100vh}
-  .stage{display:flex;align-items:center;justify-content:center;gap:56px;min-height:100vh;padding:24px}
-  .device{position:relative;width:360px;height:780px;border-radius:46px;padding:0;background:#111;
-          box-shadow:0 0 0 10px #1B1D22,0 0 0 12px #3A3D45,0 30px 60px rgba(20,24,34,.28);flex:none}
-  .viewport{position:absolute;inset:0;border-radius:44px;overflow:hidden;background:var(--bg)}
-  body.app .screen{position:absolute;inset:0;border-radius:0;box-shadow:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s;
-          transform:translateX(100%);opacity:0;pointer-events:none}
+  html:has(body.app){background:var(--bg)}
+  body.app{display:block;padding:0;background:var(--bg);overflow:hidden;height:100dvh}
+  .appwrap{position:fixed;inset:0;max-width:440px;margin:0 auto;overflow:hidden;background:var(--bg)}
+  @media (min-width:441px){.appwrap{box-shadow:0 0 0 1px var(--line)}}
+  body.app .sb, body.app .homebar{display:none}
+  body.app .screen{position:absolute;inset:0;width:auto;height:auto;border-radius:0;box-shadow:none;
+          transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s;transform:translateX(100%);opacity:0;pointer-events:none}
   body.app .screen.active{transform:none;opacity:1;pointer-events:auto}
   body.app .screen.left{transform:translateX(-30%);opacity:0}
-  body.app .content{overflow-y:auto;scrollbar-width:none}
+  body.app .content{top:0;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   body.app .content::-webkit-scrollbar{display:none}
-  body.app .tap{cursor:pointer;transition:transform .12s,filter .12s}
+  body.app .content{padding-top:env(safe-area-inset-top)}
+  body.app .brand{padding-top:14px}
+  body.app .apphead{padding-top:14px}
+  body.app .tap{cursor:pointer;transition:transform .12s,filter .12s;-webkit-tap-highlight-color:transparent}
   body.app .tap:active{transform:scale(.98);filter:brightness(.97)}
-  body.app .card.tap:hover{box-shadow:0 2px 10px rgba(30,34,44,.12),0 0 0 1px rgba(30,34,44,.05)}
-  body.app .sg.pick.tap:hover{box-shadow:0 0 0 1.5px var(--red),0 2px 10px rgba(210,12,40,.18)}
-  .push{position:absolute;left:10px;right:10px;top:34px;z-index:30;background:rgba(255,255,255,.97);border-radius:18px;padding:11px 13px;
-        box-shadow:0 10px 30px rgba(20,24,34,.22);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.2,1);cursor:pointer}
+  .dplus.pulse{animation:pulse 1.8s ease-out 3}
+  @keyframes pulse{0%{box-shadow:0 0 0 1px var(--red-100),0 0 0 0 rgba(210,12,40,.35)}100%{box-shadow:0 0 0 1px var(--red-100),0 0 0 12px rgba(210,12,40,0)}}
+
+  .push{position:absolute;left:10px;right:10px;top:10px;z-index:30;background:rgba(255,255,255,.98);border-radius:16px;padding:11px 13px;
+        box-shadow:0 10px 30px rgba(20,24,34,.22);transform:translateY(-150%);transition:transform .45s cubic-bezier(.2,.9,.2,1);cursor:pointer}
   .push.show{transform:none}
-  .toast{position:absolute;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;z-index:40;background:#283039;color:#fff;font-size:12px;
+  .toast{position:absolute;left:50%;bottom:84px;transform:translate(-50%,20px);opacity:0;z-index:60;background:#283039;color:#fff;font-size:12px;
          padding:9px 14px;border-radius:12px;width:max-content;max-width:300px;text-align:center;transition:.25s;pointer-events:none;line-height:1.4}
   .toast.show{opacity:1;transform:translate(-50%,0)}
-  .side{width:300px;color:var(--ink)}
-  .side h1{font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-.3px}
-  .side h1 span{color:var(--red)}
-  .side p{font-size:13px;color:var(--ink-2);line-height:1.5;margin-top:8px}
-  .side ol{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:6px}
-  .side li{display:flex;align-items:center;gap:10px;font-size:13px;padding:8px 10px;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.6)}
-  .side li b{width:22px;height:22px;border-radius:50%;background:#E3E6EC;display:flex;align-items:center;justify-content:center;font-size:11px;flex:none}
-  .side li.on{background:#fff;box-shadow:0 1px 4px rgba(30,34,44,.08)}
-  .side li.on b{background:var(--red);color:#fff}
-  .side .again{margin-top:14px;font-size:12.5px;color:var(--red);font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-  .side .ket{font-size:11px;color:var(--mute);margin-top:14px;line-height:1.5}
-  @media (max-width:760px){
-    .side{display:none}
-    .stage{padding:0;min-height:100svh}
-    .device{width:100vw;height:100svh;border-radius:0;box-shadow:none}
-    .viewport{border-radius:0}
-  }
+
+  /* pop-up bawah */
+  .dim{position:absolute;inset:0;background:rgba(20,22,28,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+  .dim.show{opacity:1;pointer-events:auto}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--bg);border-radius:20px 20px 0 0;z-index:45;
+         transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+  .sheet.show{transform:none}
+  .sheet .grab{width:40px;height:4px;border-radius:3px;background:#CDD1D8;margin:8px auto 2px}
+  .sheet .sh{display:flex;align-items:center;padding:8px 16px 10px}
+  .sheet .sh h1{font-size:17px;font-weight:600;flex:1}
+  .sheet .x{width:30px;height:30px;border-radius:50%;background:#EEF0F4;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--ink-2)}
+  .sheet .sb2{overflow-y:auto;padding-bottom:16px;scrollbar-width:none}
+  .sheet .sb2 > div[id]{display:none}
+  .sheet .sb2 > div.on{display:block}
+
+  /* panduan langkah */
+  .tour{position:absolute;inset:0;z-index:80;display:none}
+  .tour.show{display:block}
+  .tour .catch{position:absolute;inset:0}
+  .tour .spot{position:absolute;border-radius:14px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(18,20,26,.62);transition:all .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .tour .spot.none{left:50%!important;top:40%!important;width:0!important;height:0!important}
+  .tour .tip{position:absolute;left:14px;right:14px;background:#fff;border-radius:16px;padding:14px 15px 12px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:top .3s}
+  .tour .step{font-size:11px;font-weight:600;color:var(--red);letter-spacing:.3px}
+  .tour .tt{font-size:15px;font-weight:700;margin-top:3px;line-height:1.3}
+  .tour .tx{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin-top:5px}
+  .tour .dots{display:flex;gap:4px;margin-top:12px}
+  .tour .dots i{width:6px;height:6px;border-radius:3px;background:#DADDE3}
+  .tour .dots i.on{width:16px;background:var(--red)}
+  .tour .act{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .tour .act .sk{font-size:12.5px;color:var(--mute);cursor:pointer;margin-right:auto}
+  .tour .act .bk{font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:10px;background:#EEF0F4;cursor:pointer}
+  .tour .act .nx{font-size:13px;font-weight:600;color:#fff;padding:8px 16px;border-radius:10px;background:var(--red);cursor:pointer}
 </style>
 </head>
 <body>
@@ -207,7 +231,7 @@
   <div class="tint"></div>
   <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
   <div class="content">
-    <div class="brand"><img src="aset/logo_tmd.png" alt=""><b>Trans Metro Dewata</b></div>
+    <div class="brand"><img src="aset/logo_tmd.png" alt=""><b>Trans Metro Dewata</b><span class="dplus tap" data-act="tour"><svg width="14" height="14"><use href="#i-info"/></svg>DEWATA+ info</span></div>
     <div style="padding:2px 16px 10px;font-size:13px;color:var(--ink-2)"><b style="color:var(--ink);font-size:15px;font-weight:600">Selamat pagi.</b> Cek kawasan sebelum berangkat.</div>
 
     <!-- peringatan -->
@@ -770,38 +794,43 @@
   function startApp() {
     const B = document.body;
     B.classList.add('app');
-    const screens = [...document.querySelectorAll('.screen')];
-    const names = {1:'Beranda',2:'Peringatan dan saran',3:'Perencana perjalanan',4:'Status kawasan dan P&R',5:'Akun mobilitas',6:'Jadwal tarif parkir',7:'Dana parkir untuk bus'};
+    const wrap = document.createElement('div'); wrap.className = 'appwrap';
+    document.querySelectorAll('.screen').forEach(sc => wrap.appendChild(sc));
 
-    // susun panggung: HP di tengah, panel petunjuk di samping
-    const stage = document.createElement('div'); stage.className = 'stage';
-    const device = document.createElement('div'); device.className = 'device';
-    const vp = document.createElement('div'); vp.className = 'viewport';
-    screens.forEach(sc => vp.appendChild(sc));
-    vp.insertAdjacentHTML('beforeend', `
+    // layar 6 dan 7 menjadi pop-up bawah
+    const sheetTitles = {6:'Jadwal Tarif Parkir', 7:'Dana Parkir untuk Bus'};
+    const sheetBody = document.createElement('div'); sheetBody.className = 'sb2';
+    ['6','7'].forEach(k => {
+      const sec = wrap.querySelector(`.screen[data-s="${k}"]`);
+      const box = document.createElement('div');
+      [...sec.querySelector('.content').children].forEach(ch => { if (!ch.classList.contains('apphead')) box.appendChild(ch); });
+      sec.remove(); box.id = 'layar' + k; sheetBody.appendChild(box);
+    });
+    wrap.insertAdjacentHTML('beforeend', `
       <div class="push" id="push">
         <div class="row" style="gap:8px"><img src="aset/logo_tmd.png" alt="" style="width:18px;height:18px;mix-blend-mode:multiply">
           <span class="xs" style="font-weight:600;color:var(--ink-2)">Trans Metro Dewata</span><span class="xs" style="margin-left:auto">sekarang</span></div>
         <div style="font-size:13.5px;font-weight:600;margin-top:5px">Kawasan Ubung diperkirakan penuh pukul 09.10</div>
         <div class="s">Ketuk untuk melihat saran. Tarif parkir hari ini tetap.</div>
       </div>
-      <div class="toast" id="toast"></div>`);
-    device.appendChild(vp);
-    const side = document.createElement('div'); side.className = 'side';
-    side.innerHTML = `<h1>Fitur <span>DEWATA+</span><br>di aplikasi Trans Metro Dewata</h1>
-      <p>Prototipe interaktif. Ketuk kartu, tombol, tab, dan panah kembali di layar HP.</p>
-      <ol id="jump">${Object.entries(names).map(([k,v]) => `<li data-j="${k}"><b>${k}</b>${v}</li>`).join('')}</ol>
-      <div class="again" id="again">Putar ulang notifikasi pagi</div>
-      <div class="ket">Angka okupansi, saldo, sisa petak, dan capaian layanan adalah angka ilustratif. Tarif, tap 90 menit, potongan P&amp;R, dan waktu tempuh mengikuti dokumen solusi DEWATA+.</div>`;
-    stage.append(device, side);
-    B.prepend(stage);
+      <div class="dim" id="dim"></div>
+      <div class="sheet" id="sheet"><div class="grab"></div><div class="sh"><h1 id="shTitle"></h1><div class="x" id="shX">&times;</div></div></div>
+      <div class="toast" id="toast"></div>
+      <div class="tour" id="tour"><div class="catch"></div><div class="spot" id="spot"></div>
+        <div class="tip" id="tip"><div class="step" id="tStep"></div><div class="tt" id="tTitle"></div><div class="tx" id="tText"></div>
+          <div class="dots" id="tDots"></div>
+          <div class="act"><span class="sk" id="tSkip">Lewati</span><span class="bk" id="tBack">Kembali</span><span class="nx" id="tNext">Lanjut</span></div></div></div>`);
+    wrap.querySelector('#sheet').appendChild(sheetBody);
+    B.prepend(wrap);
 
-    const push = document.getElementById('push'), toastEl = document.getElementById('toast');
-    let cur = '1', hist = [], tt;
+    const $ = id => document.getElementById(id);
+    const push = $('push'), toastEl = $('toast'), sheet = $('sheet'), dim = $('dim');
+    let cur = '1', hist = [], tt, sheetOpen = null;
     function toast(msg){ toastEl.textContent = msg; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2600); }
+
     function show(n, back){
       n = String(n); if (n === cur) return;
-      const from = vp.querySelector(`.screen[data-s="${cur}"]`), to = vp.querySelector(`.screen[data-s="${n}"]`);
+      const from = wrap.querySelector(`.screen[data-s="${cur}"]`), to = wrap.querySelector(`.screen[data-s="${n}"]`);
       to.style.transition = 'none'; to.classList.remove('left');
       to.style.transform = back ? 'translateX(-30%)' : 'translateX(100%)';
       void to.offsetWidth; to.style.transition = ''; to.style.transform = '';
@@ -811,46 +840,50 @@
       to.querySelector('.content').scrollTop = 0;
       if (!back) hist.push(cur);
       cur = n; push.classList.remove('show');
-      document.querySelectorAll('#jump li').forEach(li => li.classList.toggle('on', li.dataset.j === n));
     }
-    function go(n){ show(n, false); }
-    function back(){ const p = hist.pop() || '1'; show(p, true); }
-    screens.forEach(sc => sc.classList.toggle('active', sc.dataset.s === '1'));
-    document.querySelector('#jump li[data-j="1"]').classList.add('on');
+    function openSheet(k){
+      k = String(k); sheetOpen = k;
+      $('shTitle').textContent = sheetTitles[k];
+      sheetBody.querySelectorAll(':scope > div[id]').forEach(d => d.classList.toggle('on', d.id === 'layar' + k));
+      sheetBody.scrollTop = 0; sheet.classList.add('show'); dim.classList.add('show'); push.classList.remove('show');
+    }
+    function closeSheet(){ sheetOpen = null; sheet.classList.remove('show'); dim.classList.remove('show'); }
+    function go(n){ n = String(n); if (n === '6' || n === '7') openSheet(n); else { closeSheet(); show(n, false); } }
+    function back(){ show(hist.pop() || '1', true); }
+    wrap.querySelectorAll('.screen').forEach(sc => sc.classList.toggle('active', sc.dataset.s === '1'));
+    dim.addEventListener('click', closeSheet); $('shX').addEventListener('click', closeSheet);
 
-    // tab rute di perencana
     function setTab(t){
-      const L3 = document.getElementById('layar3');
+      const L3 = $('layar3');
       L3.querySelectorAll('[data-tabbtn]').forEach(b => b.classList.toggle('on', b.dataset.tabbtn === t));
       L3.querySelectorAll('.trip').forEach(c => c.style.display = c.dataset.trip === t ? '' : 'none');
     }
-    // pilihan saran
     function pick(card){
-      const L2 = document.getElementById('layar2');
+      const L2 = $('layar2');
       L2.querySelectorAll('.sg').forEach(c => c.classList.remove('pick'));
       card.classList.add('pick');
-      const badge = L2.querySelector('.pickbadge');
-      card.querySelector('.row').appendChild(badge);
+      card.querySelector('.row').appendChild(L2.querySelector('.pickbadge'));
     }
-    // motor dan mobil di jadwal tarif
     const tarif = {
       motor:{a:['Rp2.000','Rp500','Rp10.000','Rp6.000'], b:['Rp2.000','Rp1.000','Rp10.000'], c:[['Rp2.000',20],['Rp6.000',60],['Rp10.000',100],['Rp8.800',88]]},
       mobil:{a:['Rp3.000','Rp1.000','Rp20.000','Rp11.000'], b:['Rp4.000','Rp2.000','Rp20.000'], c:[['Rp3.000',15],['Rp11.000',55],['Rp20.000',100],['Rp8.800',44]]}
     };
     function setVeh(v){
-      const L6 = document.getElementById('layar6');
+      const L6 = $('layar6');
       L6.querySelectorAll('[data-veh]').forEach(b => { const on = b.dataset.veh === v; b.classList.toggle('on', on); b.querySelector('span').style.color = on ? '' : 'var(--mute)'; });
       const tb = L6.querySelectorAll('.tbl');
       tb[0].querySelectorAll('td:last-child').forEach((td,i) => td.textContent = tarif[v].a[i]);
       tb[1].querySelectorAll('td:last-child').forEach((td,i) => td.textContent = tarif[v].b[i]);
-      const grid = L6.querySelector('.card.pad [style*="grid-template-columns"]');
+      const grid = L6.querySelector('[style*="grid-template-columns:66px"]');
       grid.querySelectorAll('b').forEach((b,i) => b.textContent = tarif[v].c[i][0]);
       grid.querySelectorAll('.bar i').forEach((x,i) => x.style.width = tarif[v].c[i][1] + '%');
     }
 
-    vp.addEventListener('click', e => {
+    wrap.addEventListener('click', e => {
+      if (e.target.closest('#tour')) return;
       if (e.target.closest('#push')) { go('2'); return; }
       const el = e.target.closest('.tap'); if (!el) return;
+      if (el.dataset.act === 'tour') return startTour();
       if (el.dataset.back) return back();
       if (el.dataset.tabbtn) return setTab(el.dataset.tabbtn);
       if (el.dataset.veh) return setVeh(el.dataset.veh);
@@ -860,14 +893,77 @@
       if (el.dataset.tab) setTab(el.dataset.tab);
       if (el.dataset.go) go(el.dataset.go);
     });
-    document.getElementById('jump').addEventListener('click', e => { const li = e.target.closest('li'); if (li) { hist = li.dataset.j === '1' ? [] : ['1']; show(li.dataset.j, false); hist = li.dataset.j === '1' ? [] : ['1']; } });
-    function notif(){ push.classList.remove('show'); setTimeout(() => push.classList.add('show'), 900); setTimeout(() => push.classList.remove('show'), 7900); }
-    document.getElementById('again').addEventListener('click', () => { hist = []; show('1', true); notif(); });
-    notif();
 
-    // hitung mundur tap 90 menit (mulai 89 menit)
+    // ---------- panduan langkah DEWATA+
+    const card = sel => () => { const e = document.querySelector(sel); return e && (e.classList.contains('card') ? e : e.closest('.card')); };
+    const steps = [
+      {s:'1', t:'Apa itu DEWATA+?', x:'Fitur baru di aplikasi TMD. Kamu tahu kondisi parkir kawasan tujuan sebelum berangkat, lalu diberi pilihan perjalanan yang paling hemat waktu dan biaya.'},
+      {s:'1', el:card('#layar1 [data-go="2"]'), t:'Peringatan sebelum berangkat', x:'DEWATA+ memperkirakan kapan kawasan tujuan penuh, 30 sampai 60 menit sebelumnya. Tarif parkir tidak ikut naik saat kawasan penuh.'},
+      {s:'1', el:card('#layar1 [data-go="4"]'), t:'Status kawasan tiga warna', x:'Hijau di bawah 70%, kuning 70 sampai 85%, merah di atas 85%. Prakiraan diberi tingkat keyakinan agar kamu tahu seberapa pasti.'},
+      {s:'1', el:card('#layar1 [data-go="3"]'), t:'Bus berikutnya', x:'Waktu tiba feeder dan K4 Ekspres di halte terdekat. K4 Ekspres datang sekitar tiap 4 menit di jam puncak.'},
+      {s:'2', el:() => [...document.querySelectorAll('#layar2 .sg')], t:'Saran selalu berurutan', x:'Pertama tanpa kendaraan, kedua parkir di P&R halte asal, ketiga blok hijau di dalam kawasan, terakhir blok merah dengan tarif terjadwal. Jalan permukiman tidak pernah disarankan.'},
+      {s:'3', tab:'pr', el:() => document.querySelector('#layar3 .trip[data-trip="pr"]'), t:'Satu perjalanan dari rumah', x:'Rangkaian lengkap dengan bus berikutnya di setiap simpul. Feeder tiba 2 menit sebelum bus utama, pindah di Ubung paling lama 3 menit.'},
+      {s:'4', el:card('#layar4 use[href="#i-p"]'), t:'Parkir dan naik bus (P&R)', x:'Sisa petak di PR1 dan PR2 terlihat sebelum berangkat. Parkir Rp2.000 dikembalikan sebagai potongan saat tap pertama hari itu.'},
+      {s:'5', el:card('#tapRing'), t:'Satu tap untuk 90 menit', x:'Bayar Rp4.400 sekali, lalu bebas pindah antara feeder, K4 Ekspres, K3, K1, K2, dan sirkulator, termasuk dengan QRIS Scan. Pelajar, lansia, dan penyandang disabilitas Rp2.000.'},
+      {s:'5', el:card('#layar5 use[href="#i-wallet"]'), t:'Kredit mobilitas pegawai', x:'Pegawai kantor pemerintah yang datang tanpa kendaraan mendapat kredit perjalanan TMD.'},
+      {sheet:'6', el:card('#layar6 use[href="#i-cal"]'), t:'Jadwal tarif parkir', x:'Tarif baru diumumkan paling lambat satu minggu sebelum berlaku, dan hanya naik bila layanan bus sudah terbukti membaik.'},
+      {sheet:'7', el:() => document.querySelector('#layar7 .route').closest('.card'), t:'Uang parkir untuk bus', x:'Retribusi parkir kawasan dipakai untuk membiayai K4 Ekspres, feeder, sirkulator, dan K3 yang lebih rapat. Selesai, silakan coba sendiri.'},
+    ];
+    const tour = $('tour'), spot = $('spot'), tip = $('tip');
+    let si = 0;
+    $('tDots').innerHTML = steps.map(() => '<i></i>').join('');
+    function rectOf(t){
+      const els = Array.isArray(t) ? t : [t];
+      const rs = els.map(e => e.getBoundingClientRect()), W = wrap.getBoundingClientRect();
+      const l = Math.min(...rs.map(r => r.left)), tp = Math.min(...rs.map(r => r.top)), r = Math.max(...rs.map(r => r.right)), b = Math.max(...rs.map(r => r.bottom));
+      return {left:l - W.left, top:tp - W.top, width:r - l, height:b - tp, H:W.height};
+    }
+    function place(st){
+      const t = st.el && st.el();
+      $('tStep').textContent = `LANGKAH ${si + 1} DARI ${steps.length}`;
+      $('tTitle').textContent = st.t; $('tText').textContent = st.x;
+      $('tDots').querySelectorAll('i').forEach((d,i) => d.classList.toggle('on', i === si));
+      $('tBack').style.visibility = si ? 'visible' : 'hidden';
+      $('tNext').textContent = si === steps.length - 1 ? 'Selesai' : 'Lanjut';
+      if (!t) { spot.classList.add('none'); tip.style.top = '30%'; return; }
+      spot.classList.remove('none');
+      const first = Array.isArray(t) ? t[0] : t;
+      const box = first.closest('.content, .sb2');
+      const R0 = rectOf(t);
+      if (box) { const bR = box.getBoundingClientRect(); const off = R0.top - (bR.top - wrap.getBoundingClientRect().top);
+        box.scrollTop += off - Math.max(12, (box.clientHeight - R0.height) * (R0.height > box.clientHeight * .5 ? .1 : .3)); }
+      [60, 360, 700].forEach(ms => setTimeout(() => { if (steps[si] === st) position(t); }, ms));
+    }
+    function position(t){
+        if (!t) return;
+        const R = rectOf(t), pad = 6;
+        Object.assign(spot.style, {left:R.left - pad + 'px', top:R.top - pad + 'px', width:R.width + pad * 2 + 'px', height:R.height + pad * 2 + 'px'});
+        const th = tip.offsetHeight, below = R.top + R.height + pad + 12, above = R.top - pad - 12 - th;
+        tip.style.top = (below + th < R.H - 8 ? below : above > 8 ? above : Math.max(8, R.H - th - 12)) + 'px';
+    }
+    function goStep(i){
+      si = i; const st = steps[i];
+      let delay = 0;
+      if (st.sheet) { if (sheetOpen !== st.sheet) { openSheet(st.sheet); delay = 380; } }
+      else { if (sheetOpen) { closeSheet(); delay = 300; }
+        if (st.tab) setTab(st.tab);
+        if (cur !== st.s) { hist = st.s === '1' ? [] : ['1']; show(st.s, st.s < cur); hist = st.s === '1' ? [] : ['1']; delay = 380; } }
+      setTimeout(() => place(st), delay);
+    }
+    function startTour(){ push.classList.remove('show'); tour.classList.add('show'); goStep(0); }
+    function endTour(){ tour.classList.remove('show'); closeSheet(); if (cur !== '1') { hist = []; show('1', true); } }
+    $('tNext').addEventListener('click', () => si < steps.length - 1 ? goStep(si + 1) : endTour());
+    $('tBack').addEventListener('click', () => si > 0 && goStep(si - 1));
+    $('tSkip').addEventListener('click', endTour);
+    window.addEventListener('resize', () => { if (tour.classList.contains('show')) { const st = steps[si]; position(st.el && st.el()); } });
+
+    setTimeout(() => push.classList.add('show'), 900);
+    setTimeout(() => push.classList.remove('show'), 7900);
+    setTimeout(() => document.querySelector('.dplus').classList.add('pulse'), 1200);
+
+    // hitung mundur tap 90 menit
     let left = 89 * 60;
-    const ring = document.getElementById('tapRing'), mn = document.getElementById('tapMin'), un = document.getElementById('tapUnit');
+    const ring = $('tapRing'), mn = $('tapMin'), un = $('tapUnit');
     setInterval(() => {
       left = Math.max(0, left - 1);
       mn.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');

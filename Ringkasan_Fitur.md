@@ -44,7 +44,9 @@ Belum dibuat: mode wisatawan dan persetujuan pencatatan anonim (bagian lain dari
 
 ## Prototipe interaktif
 
-Alur yang bisa diklik: notifikasi pagi muncul di Beranda, ketuk notifikasi atau tombol Lihat saran perjalanan untuk ke layar saran. Ketuk saran 1 atau 2 untuk membuka perencana dengan rute F2 atau P&R (tab bisa diganti). Kartu kawasan membuka Status Kawasan, Profil atau kartu Akun Mobilitas membuka akun dengan hitung mundur tap 90 menit yang berjalan. Jadwal Tarif Parkir punya tab motor dan mobil (mobil: tingkat 1 Rp3.000, Rp1.000, maks Rp20.000, 9 jam Rp11.000, tingkat 2 Rp4.000, Rp2.000, 9 jam Rp20.000, dari Tabel 4). Kartu tambahan di bawah Beranda dan Akun hanya tampil di prototipe, tidak di PNG.
+Dibuka seperti aplikasi biasa, penuh layar di HP dan satu kolom di tengah pada desktop, tanpa bingkai HP. Notifikasi pagi muncul dari atas. Tombol DEWATA+ info di kanan atas Beranda membuka panduan 11 langkah yang menyorot setiap fitur dan berpindah layar sendiri. Jadwal Tarif Parkir dan Dana Parkir untuk Bus tampil sebagai pop-up dari bawah. Saran bisa dipilih, tab rute F2 dan P&R serta tab motor dan mobil bisa diganti, dan sisa waktu tap 90 menit menghitung mundur. Kartu Lainnya dari DEWATA+ di Beranda dan Akun hanya tampil di prototipe, tidak di PNG.
+
+Tarif mobil di tab Mobil (Tabel 4): tingkat 1 Rp3.000, Rp1.000 per jam berikutnya, maks Rp20.000, 9 jam Rp11.000. Tingkat 2 Rp4.000, Rp2.000, 9 jam Rp20.000.
 
 Rute F2 di prototipe: 08.23 berangkat, jalan 6 menit, F2 tiba 08.34, pindah di Terminal Batubulan 08.51, K4 Ekspres 08.53, tiba 09.15 (52 menit, Tabel 8, rincian ilustratif).
 
