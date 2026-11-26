@@ -1,0 +1,106 @@
+---
+author: Radithya
+title: Ringkasan Fitur DEWATA+ di Aplikasi TMD
+---
+
+# Ringkasan Fitur DEWATA+ di Aplikasi TMD
+
+Fitur ini menempel pada aplikasi Trans Metro Dewata yang sudah ada. Warna, logo, header dengan panah kembali, kartu putih bersudut bulat, banner merah, kotak pilihan bergaris merah muda, dan navigasi bawah Beranda dan Profil diturunkan dari tangkapan layar di `referensi_desain/`. Warna tambahan hanya tiga warna status kawasan.
+
+## Isi folder
+
+| Path | Isi |
+| --- | --- |
+| `referensi_desain/` | Tangkapan layar aplikasi TMD (login, beranda, info rute) dan logo |
+| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Buka di browser. Tambah `?s=1` sampai `?s=7` untuk satu layar |
+| `sumber/aset/logo_tmd.png` | Logo TMD |
+| `layar/01` sampai `07_*.png` | PNG setiap layar, 1080 x 2340 px |
+| `layar/00_gabungan_layar_1_sampai_5.png` | Gambar gabungan untuk Subbab 3.2.2, 5940 x 2550 px |
+
+Cara render ulang PNG (Edge headless, skala 3):
+
+```
+msedge --headless=new --hide-scrollbars --force-device-scale-factor=3 --window-size=360,780 --screenshot=layar\01.png "file:///.../sumber/layar_dewata_tmd.html?s=1"
+```
+
+## Alur cerita (layar 1 sampai 3)
+
+Senin pagi pukul 08.20, warga di Ketewel mendapat peringatan bahwa Kawasan Ubung diperkirakan penuh pukul 09.10. Aplikasi menyarankan pilihan tanpa kendaraan lebih dulu, lalu P&R. Warga memilih parkir motor di PR1 Terminal Batubulan dan naik K4 Ekspres ke SMP N 10, tiba pukul 09.05 (40 menit, Tabel 8).
+
+## Layar dan fitur
+
+| No | Layar | Fitur brief | Isi utama |
+| --- | --- | --- | --- |
+| 1 | Beranda dengan kartu DEWATA+ | 4.1, 4.2 | Satu peringatan, status Kawasan Ubung dengan prakiraan dan keyakinan, bus berikutnya di halte terdekat, pintasan Akun Mobilitas |
+| 2 | Sebelum Berangkat | 4.2 | Notifikasi prakiraan penuh, empat saran berurutan, catatan bahwa jalan permukiman dan penyangga tidak pernah disarankan |
+| 3 | Rencana Perjalanan | 4.3 | Pilihan F2 (tanpa kendaraan, ditaruh pertama) dan P&R PR1, rangkaian rumah sampai tujuan dengan bus berikutnya di setiap simpul, info bus terusan K4 Ekspres ke K3 dan pindah di Ubung |
+| 4 | Status Kawasan | 4.1 | Legenda tiga warna, Kawasan Ubung, Cokroaminoto, Gatsu Barat dengan prakiraan +30 dan +60 menit dan keyakinan, sisa petak PR1 dan PR2 |
+| 5 | Akun Mobilitas | 4.5 | Saldo, tap 90 menit aktif, riwayat hari ini dengan potongan P&R, batas biaya bulanan, kredit mobilitas pegawai, tarif khusus, riwayat perjalanan dan parkir |
+| 6 | Jadwal Tarif Parkir | 4.4 | Tingkat 1 berlaku, jadwal tingkat 2 dengan tanggal mulai dan tanggal pengumuman, perbandingan parkir 9 jam dengan ongkos TMD |
+| 7 | Dana Parkir untuk Bus | 4.6 | Retribusi parkir bulan ini dibanding kebutuhan layanan, enam layanan yang dibiayai dengan biaya per tahun, dua indikator gerbang A, catatan retribusi dan pajak parkir swasta |
+
+Belum dibuat: mode wisatawan dan persetujuan pencatatan anonim (bagian lain dari 4.6).
+
+## Aturan yang dijaga
+
+- Ambang warna sama di semua layar: hijau di bawah 70%, kuning 70% sampai 85%, merah di atas 85%.
+- Urutan saran: tanpa kendaraan, P&R di halte asal, blok hijau di dalam kawasan paling jauh 400 m dari halte, baru blok merah dengan tarif terjadwal.
+- Tidak ada saran ke jalan permukiman atau kawasan penyangga.
+- Tarif tidak berubah saat kawasan penuh. Yang berubah hanya status dan prakiraan.
+- Tidak ada dasbor pemerintah, aplikasi juru parkir, platform data, atau API di layar.
+- Teks layar tanpa tanda pisah panjang dan tanpa titik koma (sudah dicek otomatis pada sumber HTML).
+
+## Sumber setiap angka
+
+### Angka dari PDF solusi revisi dan workbook
+
+| Angka di layar | Layar | Sumber |
+| --- | --- | --- |
+| Ambang 70% dan 85% | 1, 2, 4 | PDF 3.2.2 prinsip 2 |
+| Prakiraan 30 sampai 60 menit, tampil keyakinan | 1, 2, 4 | PDF 3.2.2 prinsip 3, Tabel 15 |
+| Kawasan Ubung penuh pukul 09.10 | 1, 2, 4 | PDF Gambar 13, brief 4.2 |
+| Gatsu Barat 54%, kredit pegawai Rp84.000, 12 hari tanpa parkir | 4, 5 | PDF Gambar 13 (angka ilustratif di sumbernya) |
+| Ketewel ke SMP N 10 lewat F2 52 menit, lewat PR1 40 menit | 2, 3 | PDF Tabel 8 |
+| Tap sekali Rp4.400 berlaku 90 menit untuk feeder, K4 Ekspres, K3, K1, K2, sirkulator, termasuk QRIS Scan | 1, 3, 5 | PDF 3.1.3 Satu tarif per perjalanan |
+| Tarif khusus Rp2.000 pelajar, lansia, disabilitas, juga di feeder dan transfer | 5 | PDF 3.1.3, Tabel 14 |
+| Parkir P&R Rp2.000 dikembalikan sebagai potongan hari itu | 2, 3, 4, 5 | PDF 3.1.3 P&R motor |
+| K4 Ekspres sekitar tiap 4 menit di jam puncak (14 bus per jam) | 1, 2, 3 | PDF Tabel 5, brief 4.3 |
+| Pindah di Ubung paling lama 3 menit, bus terusan K4 Ekspres ke K3 | 3 | PDF 3.1.3 Jadwal berdenyut, Tabel 5 |
+| Prioritas sinyal pada K4 Ekspres | 3 | PDF 3.1.3 Prioritas bus |
+| PR1 380 petak, PR2 210 petak (ukuran awal), layanan PR1 K4 Ekspres F1 F2, PR2 K3 F3 | 4 | PDF Tabel 7, sheet `PR` |
+| Motor tingkat 1: Rp2.000 jam pertama, Rp500 per jam berikutnya, maks Rp10.000, 9 jam Rp6.000 | 2, 6 | PDF Tabel 4, sheet `Tarif_Progresif` |
+| Motor tingkat 2: Rp1.000 per jam berikutnya, 9 jam Rp10.000 | 6 | PDF Tabel 4, sheet `Tarif_Progresif` |
+| Tarif lama Rp2.000 per hari | 6 | PDF Tabel 4 (Putri, 2024) |
+| Ongkos TMD pergi pulang Rp8.800 | 6 | PDF Gambar 4 |
+| Tingkat 2 hanya setelah gerbang B, diumumkan paling lambat satu minggu sebelumnya, ditinjau tiap tiga bulan | 6 | PDF 3.2.2 prinsip 1, Tabel 16 |
+| Disabilitas dan kunjungan di bawah satu jam memakai tarif dasar | 6 | PDF Tabel 4 catatan |
+| Biaya per tahun: K4 Ekspres Rp5,6 M, sirkulator Zona 3 Rp4,2 M, F3 Rp3,9 M, F2 Rp3,2 M, K3 rapat Rp2,2 M, F1 Rp1,3 M, total Rp20,3 M | 7 | Sheet `Layanan_Lain` dan `Feeder`, PDF Tabel 6 dan 12 |
+| Kebutuhan bulanan Rp1,69 miliar (Rp20,3 miliar dibagi 12) | 7 | Turunan PDF Tabel 12 dan 13 |
+| Dana untuk prioritas sinyal, transit berjadwal di Ubung, jam operasi sampai 21.00, lewat Perwali alokasi dan kerja sama TMD | 7 | PDF 3.1.3 Alokasi dana (A2) |
+| Target gerbang A: tunggu K4 di Batubulan paling lama 5 menit, keterisian PR1 paling sedikit 60% | 7 | PDF Tabel 16 |
+| Hanya retribusi yang dihitung, parkir gedung swasta dikenai pajak | 7 | PDF 3.2.3 Sumber dana per tahap |
+| Nama halte: Terminal Batubulan, Terminal Ubung, Gatsu 1, Gatsu Barat 1, SMP N 10 | semua | `Halte_TMD_2026.csv`, PDF Tabel 7 dan 8 |
+
+### Angka ilustratif (beri label di keterangan gambar)
+
+| Angka | Layar | Keterangan |
+| --- | --- | --- |
+| Okupansi Kawasan Ubung 78%, 84%, 91%, Cokroaminoto 88%, 90%, 89%, Gatsu Barat +30 dan +60 menit, blok Gatsu 1 58% | 1, 2, 4 | Disusun agar sesuai pola Gambar 12 |
+| Tingkat keyakinan tinggi dan sedang | 1, 2, 4 | Ilustrasi tampilan |
+| Terisi PR1 41% (sisa 224 petak), PR2 74% (sisa 55 petak) | 2, 3, 4 | 41% mengikuti Gambar 13, sisa dihitung dari petak awal Tabel 7 |
+| Halte F2 Ketewel 350 m dari rumah, F2 tiba 4 menit lalu 14 menit, K4 Ekspres 2 menit lalu 6 menit | 1, 2 | Nama halte feeder belum ada di data |
+| Rincian 40 menit: motor 13, jalan 3, tunggu 2, K4 Ekspres 20, jalan 2. Jam 08.25 sampai 09.05 | 3 | Total sama dengan Tabel 8, pembagiannya ilustratif |
+| Blok hijau Gatsu 1, 300 m dari halte Gatsu 1 | 2 | Ilustrasi saran ketiga |
+| Saldo Rp86.400, batas bulanan Rp120.000 dengan pemakaian Rp74.800 | 1, 5 | Besaran batas bulanan belum ditetapkan di PDF |
+| Tanggal tingkat 2 mulai Senin 5 Juli, diumumkan 21 Juni | 6 | Tanggal belum ditetapkan, linimasa memakai bulan ke-24 |
+| Retribusi Juni Rp1,62 miliar (96% kebutuhan), tunggu K4 4 menit, keterisian PR1 63% | 7 | Ilustrasi capaian, petak retribusi aktual perlu divalidasi (Lampiran B) |
+
+## Usulan keterangan gambar
+
+Gambar X. Rancangan fitur DEWATA+ di aplikasi Trans Metro Dewata: peringatan sebelum berangkat, saran berurutan, perencana perjalanan, status kawasan, dan akun mobilitas.
+Sumber: rancangan tim berdasarkan tampilan aplikasi TMD (Trans Metro Dewata, 2026), angka ilustratif.
+
+## Catatan
+
+- Font di render memakai Segoe UI karena font asli aplikasi tidak terpasang di komputer ini. Bila font aslinya diketahui, ganti di baris `font-family` pada sumber HTML lalu render ulang.
+- Gambar 13 PDF menampilkan jadwal tarif per jam dalam sehari. Layar 6 mengikuti Tabel 4 (tarif per tingkat) sesuai brief. Gambar 13 sebaiknya diganti dengan gambar gabungan ini agar tidak bertentangan.

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Radithya">
+<title>Fitur DEWATA+ di Aplikasi Trans Metro Dewata</title>
+<!--
+  Sumber desain layar fitur DEWATA+ untuk aplikasi TMD.
+  Buka file ini di browser untuk melihat semua layar.
+  Tambahkan ?s=1 sampai ?s=7 di URL untuk menampilkan satu layar saja (dipakai saat render PNG).
+  Author: Radithya
+-->
+<style>
+  :root{
+    --red:#D20C28; --red-d:#B00A22; --red-50:#FDECEE; --red-100:#FAD6DB;
+    --ink:#2A2D34; --ink-2:#4A4E57; --mute:#71757E; --line:#ECEEF2;
+    --bg:#F7F9FC; --card:#FFFFFF; --dark:#283039;
+    --ok:#12A150; --ok-50:#E7F6EE;
+    --warn:#E89B0C; --warn-50:#FDF4E2;
+    --full:#E0342F; --full-50:#FCE9E8;
+    --blue:#2563C9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#E9ECF1;
+       display:flex;gap:28px;flex-wrap:wrap;padding:28px;-webkit-font-smoothing:antialiased}
+  body.single{padding:0;background:var(--bg);gap:0}
+  .screen{width:360px;height:780px;background:var(--bg);position:relative;overflow:hidden;flex:none}
+  body:not(.single) .screen{border-radius:24px;box-shadow:0 10px 30px rgba(20,24,34,.12)}
+  .tint{position:absolute;inset:0 0 auto 0;height:300px;background:linear-gradient(180deg,#FEF3F3 0%,#FDF6F8 55%,rgba(247,249,252,0) 100%)}
+  .content{position:absolute;inset:28px 0 0 0;overflow:hidden}
+  .has-nav .content{bottom:62px}
+
+  /* status bar */
+  .sb{position:absolute;top:0;left:0;right:0;height:28px;display:flex;align-items:center;justify-content:space-between;
+      padding:0 18px 0 22px;font-size:12.5px;font-weight:600;color:#1d1f24;z-index:5}
+  .sb .r{display:flex;gap:6px;align-items:center}
+
+  /* headers */
+  .brand{display:flex;align-items:center;gap:8px;padding:10px 16px 6px}
+  .brand img{width:26px;height:26px;mix-blend-mode:multiply}
+  .brand b{color:var(--red);font-size:17.5px;font-weight:600;letter-spacing:-.2px}
+  .apphead{display:flex;align-items:center;gap:14px;padding:12px 16px 10px;background:var(--bg)}
+  .apphead h1{font-size:18px;font-weight:600}
+  .apphead .back{width:24px;height:24px;flex:none}
+  .apphead .sub{margin-left:auto}
+
+  h2.sec{font-size:15px;font-weight:600;margin:14px 16px 2px;display:flex;align-items:center;gap:6px}
+  p.secsub{font-size:11.5px;color:var(--mute);margin:0 16px 8px}
+
+  .card{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(30,34,44,.07),0 0 0 1px rgba(30,34,44,.03);margin:0 16px 10px}
+  .pad{padding:12px 14px}
+  .row{display:flex;align-items:center;gap:10px}
+  .grow{flex:1;min-width:0}
+  .t{font-size:13.5px;font-weight:600;line-height:1.3}
+  .s{font-size:11.5px;color:var(--mute);line-height:1.4}
+  .xs{font-size:10.5px;color:var(--mute)}
+  .chev{width:16px;height:16px;flex:none;color:#9A9EA6}
+
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap}
+  .b-ok{background:var(--ok-50);color:#0B7A3C}
+  .b-warn{background:var(--warn-50);color:#A86A00}
+  .b-full{background:var(--full-50);color:#B8231F}
+  .b-red{background:var(--red-50);color:var(--red)}
+  .b-grey{background:#EEF0F4;color:var(--ink-2)}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  .d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-full{background:var(--full)}
+
+  .route{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:11px;border-radius:7px;height:22px;padding:0 7px;flex:none}
+  .r-k4e{background:#0C9E74} .r-k4{background:#0C9E74} .r-k3{background:#21516C} .r-f{background:#7A4CC2} .r-pr{background:#2563C9}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;border-radius:10px;font-size:13.5px;font-weight:600}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-dark{background:var(--dark);color:#fff}
+  .btn-ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1px var(--red-100)}
+
+  /* bottom nav */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:1px solid var(--line);display:flex}
+  .nav div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:#8D9199;font-weight:500}
+  .nav .on{color:var(--red);font-weight:600}
+  .homebar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:3px;background:#1d1f24;opacity:.85;z-index:6}
+
+  /* quick menu (pola dari referensi) */
+  .qm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 16px 0}
+  .qm .it{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--ink)}
+  .qm .ic{width:100%;aspect-ratio:1/0.86;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(30,34,44,.08);display:flex;align-items:center;justify-content:center}
+
+  /* gauge bar */
+  .bar{height:8px;border-radius:5px;background:#EEF0F4;position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+  .thr{position:relative;height:0}
+  .thr span{position:absolute;top:-12px;width:1px;height:12px;background:rgba(0,0,0,.18)}
+
+  /* prakiraan steps */
+  .fc{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+  .fc div{border-radius:8px;padding:6px 8px;font-size:10.5px;color:var(--ink-2);line-height:1.25}
+  .fc b{display:block;font-size:13px;color:var(--ink)}
+
+  .conf{display:inline-flex;align-items:flex-end;gap:1.5px;height:10px;margin-right:3px}
+  .conf i{width:3px;border-radius:1px;background:#C9CDD4}
+  .conf i:nth-child(1){height:4px}.conf i:nth-child(2){height:7px}.conf i:nth-child(3){height:10px}
+  .conf.c3 i{background:var(--ink-2)} .conf.c2 i:nth-child(-n+2){background:var(--ink-2)}
+
+  /* saran berurutan */
+  .sg{display:flex;gap:10px;padding:11px 12px;align-items:flex-start}
+  .num{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+  .sg .t{font-size:13px}
+  .sg-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .pick{box-shadow:0 0 0 1.5px var(--red),0 2px 8px rgba(210,12,40,.12)}
+
+  /* timeline */
+  .tl{position:relative;padding:4px 14px 2px 14px}
+  .st{display:grid;grid-template-columns:40px 22px 1fr;column-gap:8px;position:relative}
+  .st .tm{font-size:12px;font-weight:600;padding-top:1px;color:var(--ink)}
+  .st .nd{display:flex;flex-direction:column;align-items:center}
+  .st .nd .c{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--red);flex:none;margin-top:2px}
+  .st .nd .ln{flex:1;width:3px;margin:2px 0;border-radius:2px}
+  .st .bd{padding-bottom:10px}
+  .leg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);padding:2px 0 10px}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 16px 10px}
+  .seg>div{background:#fff;border-radius:10px;padding:8px 10px;box-shadow:0 0 0 1px var(--line)}
+  .seg>.on{box-shadow:0 0 0 1.5px var(--red);background:#FFF9FA}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .tbl td{padding:6px 0;border-bottom:1px solid var(--line)}
+  .tbl td:last-child{text-align:right;font-weight:600}
+  .tbl tr:last-child td{border-bottom:0}
+
+  .note{display:flex;gap:8px;font-size:11px;color:var(--ink-2);line-height:1.4;background:#F1F3F7;border-radius:10px;padding:9px 11px;margin:0 16px 10px}
+  .note svg{flex:none;margin-top:1px}
+</style>
+</head>
+<body>
+
+<!-- ikon -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="#3B3F47" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3" fill="currentColor"/><rect x="6.5" y="6" width="11" height="5" rx="1" fill="#fff"/><circle cx="8" cy="14.5" r="1.3" fill="#fff"/><circle cx="16" cy="14.5" r="1.3" fill="#fff"/><rect x="6" y="18" width="3" height="3" rx="1" fill="currentColor"/><rect x="15" y="18" width="3" height="3" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M9 12l2-4 3 1 2 3 2 1M11 8l-1 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-moto" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 16.5L10 11h5l3.5 5.5M13 7h3l2 4M8 11h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-p" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor"/><path d="M9.5 17V7h3.2a3 3 0 0 1 0 6H9.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="currentColor"/><circle cx="12" cy="14" r="1.8" fill="#fff"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.2 18.3a7 7 0 0 1 11.6 0" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.5 9.5L17 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h14a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="13.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".6" fill="#1d1f24"/><rect x="5" y="5.5" width="3" height="6.5" rx=".6" fill="#1d1f24"/><rect x="10" y="3" width="3" height="9" rx=".6" fill="#1d1f24"/><rect x="15" y="0" width="3" height="12" rx=".6" fill="#1d1f24"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3 3 0 0 0-4.4 0zM3.2 6.4a6.7 6.7 0 0 1 9.6 0l-1.5 1.7a4.5 4.5 0 0 0-6.6 0zM.5 3.5a10.6 10.6 0 0 1 15 0L14 5.2a8.4 8.4 0 0 0-12 0z" fill="#1d1f24"/></symbol>
+    <symbol id="i-bat" viewBox="0 0 26 12"><rect x=".7" y=".7" width="21.6" height="10.6" rx="3" fill="none" stroke="#1d1f24" stroke-width="1.3"/><rect x="2.5" y="2.5" width="14" height="7" rx="1.6" fill="#1d1f24"/><rect x="23.3" y="4" width="1.8" height="4" rx=".8" fill="#1d1f24"/></symbol>
+  </defs>
+</svg>
+
+<!-- =====================================================================
+     LAYAR 1. BERANDA DENGAN KARTU DEWATA+
+     ===================================================================== -->
+<section class="screen has-nav" data-s="1" id="layar1">
+  <div class="tint"></div>
+  <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="brand"><img src="aset/logo_tmd.png" alt=""><b>Trans Metro Dewata</b></div>
+    <div style="padding:2px 16px 10px;font-size:13px;color:var(--ink-2)"><b style="color:var(--ink);font-size:15px;font-weight:600">Selamat pagi.</b> Cek kawasan sebelum berangkat.</div>
+
+    <!-- peringatan -->
+    <div class="card" style="background:var(--red);color:#fff;box-shadow:0 6px 16px rgba(210,12,40,.25)">
+      <div class="pad" style="padding:13px 14px">
+        <div class="row" style="align-items:flex-start">
+          <div style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="20" height="20" style="color:#fff"><use href="#i-bell"/></svg></div>
+          <div class="grow">
+            <div style="font-size:10.5px;opacity:.85;font-weight:600;letter-spacing:.3px">PRAKIRAAN DEWATA+</div>
+            <div style="font-size:14.5px;font-weight:600;line-height:1.3;margin-top:2px">Kawasan Ubung diperkirakan penuh pukul 09.10</div>
+            <div style="font-size:11.5px;opacity:.9;margin-top:3px">Sekitar 50 menit lagi. Tarif parkir hari ini tetap.</div>
+          </div>
+        </div>
+        <div class="btn" style="background:#fff;color:var(--red);height:36px;margin-top:11px;font-size:13px">Lihat saran perjalanan
+          <svg width="14" height="14"><use href="#i-chev"/></svg></div>
+      </div>
+    </div>
+
+    <!-- kawasan favorit -->
+    <h2 class="sec">Kawasan tujuan favorit</h2>
+    <div class="card pad">
+      <div class="row">
+        <div class="grow">
+          <div class="t">Kawasan Ubung</div>
+          <div class="s">Halte K3 dan K4, tujuan SMP N 10</div>
+        </div>
+        <span class="badge b-warn"><span class="dot d-warn"></span>Mulai padat</span>
+      </div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <div class="grow">
+          <div class="bar"><i style="width:78%;background:var(--warn)"></i></div>
+          <div class="thr"><span style="left:70%"></span><span style="left:85%"></span></div>
+        </div>
+        <div style="font-size:15px;font-weight:700;width:38px;text-align:right">78%</div>
+      </div>
+      <div class="fc">
+        <div style="background:var(--warn-50)">Sekarang<b>78%</b></div>
+        <div style="background:var(--warn-50)">08.50<b>84%</b></div>
+        <div style="background:var(--full-50)">09.20<b style="color:#B8231F">91%</b></div>
+      </div>
+      <div class="xs" style="margin-top:8px;display:flex;align-items:center"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan prakiraan tinggi</div>
+    </div>
+
+    <!-- bus berikutnya -->
+    <h2 class="sec">Bus berikutnya di halte terdekat</h2>
+    <div class="card">
+      <div class="pad" style="padding-bottom:6px">
+        <div class="row"><svg width="18" height="18" style="color:var(--red)"><use href="#i-pin"/></svg>
+          <div class="grow"><div class="t" style="font-size:13px">Halte F2 Ketewel</div><div class="xs">350 m dari rumah, 5 menit jalan kaki</div></div></div>
+      </div>
+      <div style="border-top:1px solid var(--line)"></div>
+      <div class="pad row" style="padding-top:9px;padding-bottom:9px">
+        <span class="route r-f">F2</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">Ke Terminal Batubulan</div><div class="xs">Lanjut K4 Ekspres ke Ubung</div></div>
+        <div style="text-align:right"><div style="font-size:15px;font-weight:700;color:var(--ok)">4 mnt</div><div class="xs">lalu 14 mnt</div></div>
+      </div>
+      <div style="border-top:1px solid var(--line);margin:0 14px"></div>
+      <div class="pad row" style="padding-top:9px;padding-bottom:11px">
+        <span class="route r-k4e">K4E</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">K4 Ekspres dari Terminal Batubulan</div><div class="xs">Tiap sekitar 4 menit di jam puncak</div></div>
+        <div style="text-align:right"><div style="font-size:15px;font-weight:700;color:var(--ok)">2 mnt</div><div class="xs">lalu 6 mnt</div></div>
+      </div>
+    </div>
+
+    <div class="card pad row" style="padding:11px 14px">
+      <div style="width:34px;height:34px;border-radius:10px;background:var(--red-50);display:flex;align-items:center;justify-content:center;color:var(--red);flex:none"><svg width="19" height="19"><use href="#i-wallet"/></svg></div>
+      <div class="grow"><div class="t" style="font-size:13px">Akun Mobilitas</div><div class="xs">Saldo Rp86.400. Tap Rp4.400 untuk 90 menit</div></div>
+      <svg class="chev"><use href="#i-chev"/></svg>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="on"><svg width="24" height="24" style="color:#F07A8A"><use href="#i-home"/></svg>Beranda</div>
+    <div><svg width="24" height="24"><use href="#i-user"/></svg>Profil</div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 2. PERINGATAN DAN SARAN BERURUTAN
+     ===================================================================== -->
+<section class="screen" data-s="2" id="layar2">
+  <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Sebelum Berangkat</h1></div>
+
+    <!-- notifikasi -->
+    <div class="card" style="background:#FFF6F7;box-shadow:0 0 0 1px var(--red-100)">
+      <div class="pad">
+        <div class="row" style="gap:8px">
+          <img src="aset/logo_tmd.png" alt="" style="width:18px;height:18px;mix-blend-mode:multiply">
+          <span class="xs" style="font-weight:600;color:var(--ink-2)">Trans Metro Dewata</span>
+          <span class="xs" style="margin-left:auto">Senin 08.20</span>
+        </div>
+        <div style="font-size:14.5px;font-weight:600;margin-top:7px;line-height:1.3">Kawasan Ubung diperkirakan penuh pukul 09.10</div>
+        <div class="s" style="margin-top:3px">Okupansi 78% sekarang, naik ke lebih dari 85% dalam sekitar 50 menit.</div>
+        <div class="row" style="margin-top:8px;gap:6px">
+          <span class="badge b-grey"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan tinggi</span>
+          <span class="badge b-grey">Tarif hari ini tetap tingkat 1</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:10px">Saran ke SMP N 10</h2>
+    <p class="secsub">Diurutkan dari pilihan tanpa kendaraan</p>
+
+    <!-- 1 -->
+    <div class="card sg">
+      <div class="num" style="background:var(--ok)">1</div>
+      <div class="grow">
+        <div class="row" style="gap:6px"><div class="t grow">Tanpa kendaraan: F2 lalu K4 Ekspres</div></div>
+        <div class="s">F2 tiba di Halte F2 Ketewel 4 menit lagi</div>
+        <div class="sg-meta"><span class="badge b-ok">52 menit</span><span class="badge b-grey">Rp4.400 sekali tap</span></div>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="card sg pick">
+      <div class="num" style="background:var(--blue)">2</div>
+      <div class="grow">
+        <div class="row" style="gap:6px"><div class="t grow">Parkir motor di PR1 Terminal Batubulan</div><span class="badge b-red">Dipilih</span></div>
+        <div class="s">Sisa 224 petak. K4 Ekspres tiap sekitar 4 menit</div>
+        <div class="sg-meta"><span class="badge b-ok">40 menit</span><span class="badge b-grey">Parkir Rp2.000 dikembalikan</span></div>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="card sg">
+      <div class="num" style="background:var(--warn)">3</div>
+      <div class="grow">
+        <div class="t">Blok hijau Gatsu 1 di dalam kawasan</div>
+        <div class="s">Okupansi 58%, 300 m dari halte Gatsu 1</div>
+        <div class="sg-meta"><span class="badge b-ok"><span class="dot d-ok"></span>Lega</span><span class="badge b-grey">Tarif tingkat 1</span></div>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="card sg">
+      <div class="num" style="background:#9A9EA6">4</div>
+      <div class="grow">
+        <div class="t">Tetap ke blok SMP N 10</div>
+        <div class="s">Penuh sekitar 09.10. Tarif terjadwal Rp2.000 jam pertama, Rp500 per jam berikutnya</div>
+        <div class="sg-meta"><span class="badge b-full"><span class="dot d-full"></span>Segera penuh</span><span class="badge b-grey">9 jam Rp6.000</span></div>
+      </div>
+    </div>
+
+    <div class="note"><svg width="15" height="15" style="color:var(--ink-2)"><use href="#i-shield"/></svg>
+      <span>Jalan permukiman dan kawasan penyangga tidak pernah disarankan. Tarif tidak naik saat kawasan penuh.</span></div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 3. PERENCANA PERJALANAN TERPADU
+     ===================================================================== -->
+<section class="screen" data-s="3" id="layar3">
+  <div class="sb"><span>08.21</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Rencana Perjalanan</h1></div>
+
+    <!-- asal tujuan, pola dari kotak pilihan Info Rute -->
+    <div class="card" style="box-shadow:0 0 0 1.5px #F2B8C1;margin-bottom:10px">
+      <div class="pad row" style="padding:10px 14px">
+        <svg width="20" height="20" style="color:var(--mute)"><use href="#i-home"/></svg>
+        <div class="grow"><div class="xs">Dari</div><div class="t" style="font-size:13px">Rumah, Ketewel</div></div>
+        <svg width="20" height="20" style="color:var(--red)"><use href="#i-swap"/></svg>
+      </div>
+      <div style="border-top:1px solid var(--line);margin:0 14px"></div>
+      <div class="pad row" style="padding:10px 14px">
+        <svg width="20" height="20" style="color:var(--red)"><use href="#i-pin"/></svg>
+        <div class="grow"><div class="xs">Ke</div><div class="t" style="font-size:13px">SMP N 10, Kawasan Ubung</div></div>
+        <span class="badge b-warn"><span class="dot d-warn"></span>78%</span>
+      </div>
+    </div>
+
+    <div class="seg">
+      <div><div class="xs" style="font-weight:600;color:var(--ok)">TANPA KENDARAAN</div><div class="t" style="font-size:12.5px">F2 dan K4 Ekspres</div><div class="xs">52 menit, Rp4.400</div></div>
+      <div class="on"><div class="xs" style="font-weight:600;color:var(--blue)">P&amp;R MOTOR</div><div class="t" style="font-size:12.5px">PR1 dan K4 Ekspres</div><div class="xs">40 menit, Rp4.400</div></div>
+    </div>
+
+    <div class="card" style="padding-top:10px">
+      <div class="row" style="padding:0 14px 8px">
+        <div class="grow"><div style="font-size:16px;font-weight:700">08.25 sampai 09.05</div><div class="xs">Satu tap Rp4.400 berlaku 90 menit</div></div>
+        <span class="badge b-ok">40 menit</span>
+      </div>
+      <div style="border-top:1px solid var(--line);margin:0 14px 8px"></div>
+      <div class="tl">
+        <div class="st">
+          <div class="tm">08.25</div>
+          <div class="nd"><div class="c" style="border-color:#9A9EA6"></div><div class="ln" style="background:repeating-linear-gradient(#9A9EA6 0 4px,transparent 4px 7px)"></div></div>
+          <div class="bd"><div class="t" style="font-size:12.5px">Rumah, Ketewel</div>
+            <div class="leg"><svg width="15" height="15"><use href="#i-moto"/></svg>Motor 13 menit ke PR1</div></div>
+        </div>
+        <div class="st">
+          <div class="tm">08.38</div>
+          <div class="nd"><div class="c" style="border-color:var(--blue)"></div><div class="ln" style="background:repeating-linear-gradient(#9A9EA6 0 4px,transparent 4px 7px)"></div></div>
+          <div class="bd"><div class="row" style="gap:6px"><div class="t" style="font-size:12.5px">PR1 Terminal Batubulan</div><span class="badge b-ok">sisa 224</span></div>
+            <div class="xs">Parkir Rp2.000 lewat akun, dikembalikan saat tap</div>
+            <div class="leg" style="padding-top:5px"><svg width="15" height="15"><use href="#i-walk"/></svg>Jalan 3 menit ke halte</div></div>
+        </div>
+        <div class="st">
+          <div class="tm">08.41</div>
+          <div class="nd"><div class="c"></div><div class="ln" style="background:#0C9E74"></div></div>
+          <div class="bd"><div class="t" style="font-size:12.5px">Halte Terminal Batubulan</div>
+            <div class="row" style="gap:6px;margin-top:4px"><span class="route r-k4e">K4E</span><span style="font-size:12px;font-weight:600;color:var(--ok)">Tiba 08.43</span><span class="xs">berikutnya 08.47</span></div>
+            <div class="leg" style="padding-top:6px"><svg width="15" height="15" style="color:#0C9E74"><use href="#i-bus"/></svg>K4 Ekspres 20 menit, prioritas sinyal</div></div>
+        </div>
+        <div class="st">
+          <div class="tm">09.03</div>
+          <div class="nd"><div class="c"></div><div class="ln" style="background:repeating-linear-gradient(#9A9EA6 0 4px,transparent 4px 7px)"></div></div>
+          <div class="bd"><div class="t" style="font-size:12.5px">Turun di halte SMP N 10</div>
+            <div class="leg"><svg width="15" height="15"><use href="#i-walk"/></svg>Jalan 2 menit</div></div>
+        </div>
+        <div class="st">
+          <div class="tm">09.05</div>
+          <div class="nd"><div class="c" style="background:var(--red)"></div></div>
+          <div class="bd" style="padding-bottom:8px"><div class="t" style="font-size:12.5px">Tiba di SMP N 10</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note" style="background:#EEF4FF">
+      <svg width="15" height="15" style="color:var(--blue)"><use href="#i-info"/></svg>
+      <span>Lanjut ke Sempidi? K4 Ekspres terusan ke K3 tanpa turun. Pindah lain di Terminal Ubung paling lama 3 menit, masih dalam tap yang sama.</span></div>
+
+    <div style="margin:0 16px"><div class="btn btn-red">Mulai perjalanan</div></div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 4. STATUS KAWASAN DAN P&R
+     ===================================================================== -->
+<section class="screen" data-s="4" id="layar4">
+  <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Status Kawasan</h1></div>
+
+    <div style="display:flex;gap:6px;padding:0 16px 10px">
+      <span class="badge b-ok"><span class="dot d-ok"></span>Lega &lt;70%</span>
+      <span class="badge b-warn"><span class="dot d-warn"></span>Padat 70 sampai 85%</span>
+      <span class="badge b-full"><span class="dot d-full"></span>Penuh &gt;85%</span>
+    </div>
+
+    <!-- kawasan -->
+    <div class="card pad">
+      <div class="row"><div class="grow"><div class="t">Kawasan Ubung</div><div class="xs">Halte K3 dan K4</div></div>
+        <div style="text-align:right"><div style="font-size:17px;font-weight:700;color:#A86A00">78%</div></div></div>
+      <div class="fc">
+        <div style="background:var(--warn-50)">Sekarang<b>78%</b></div>
+        <div style="background:var(--warn-50)">+30 menit<b>84%</b></div>
+        <div style="background:var(--full-50)">+60 menit<b style="color:#B8231F">91%</b></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="xs grow" style="color:#B8231F;font-weight:600">Penuh sekitar 09.10</span><span class="xs" style="display:flex;align-items:center"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan tinggi</span></div>
+    </div>
+
+    <div class="card pad">
+      <div class="row"><div class="grow"><div class="t">Cokroaminoto</div><div class="xs">Halte K3</div></div>
+        <div style="font-size:17px;font-weight:700;color:#B8231F">88%</div></div>
+      <div class="fc">
+        <div style="background:var(--full-50)">Sekarang<b>88%</b></div>
+        <div style="background:var(--full-50)">+30 menit<b>90%</b></div>
+        <div style="background:var(--full-50)">+60 menit<b>89%</b></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="xs grow">Penuh, pilih bus atau blok hijau</span><span class="xs" style="display:flex;align-items:center"><span class="conf c2"><i></i><i></i><i></i></span>Keyakinan sedang</span></div>
+    </div>
+
+    <div class="card pad">
+      <div class="row"><div class="grow"><div class="t">Gatsu Barat</div><div class="xs">Halte K3</div></div>
+        <div style="font-size:17px;font-weight:700;color:#0B7A3C">54%</div></div>
+      <div class="fc">
+        <div style="background:var(--ok-50)">Sekarang<b>54%</b></div>
+        <div style="background:var(--ok-50)">+30 menit<b>59%</b></div>
+        <div style="background:var(--ok-50)">+60 menit<b>63%</b></div>
+      </div>
+      <div class="row" style="margin-top:8px"><span class="xs grow">Lega</span><span class="xs" style="display:flex;align-items:center"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan tinggi</span></div>
+    </div>
+
+    <h2 class="sec" style="margin-top:8px">Parkir dan naik bus (P&amp;R)</h2>
+    <p class="secsub">Parkir Rp2.000, dikembalikan saat tap pertama</p>
+    <div class="card">
+      <div class="pad row" style="padding-bottom:9px">
+        <svg width="26" height="26" style="color:var(--blue)"><use href="#i-p"/></svg>
+        <div class="grow"><div class="t" style="font-size:13px">PR1 Terminal Batubulan</div>
+          <div class="bar" style="margin-top:6px;height:6px"><i style="width:41%;background:var(--ok)"></i></div>
+          <div class="xs" style="margin-top:4px">K4 Ekspres, F1, F2. Terisi 41% dari 380</div></div>
+        <div style="text-align:right;width:58px"><div style="font-size:17px;font-weight:700;color:#0B7A3C">224</div><div class="xs">sisa petak</div></div>
+      </div>
+      <div style="border-top:1px solid var(--line);margin:0 14px"></div>
+      <div class="pad row" style="padding-top:9px">
+        <svg width="26" height="26" style="color:var(--blue)"><use href="#i-p"/></svg>
+        <div class="grow"><div class="t" style="font-size:13px">PR2 Gatsu Barat 1</div>
+          <div class="bar" style="margin-top:6px;height:6px"><i style="width:74%;background:var(--warn)"></i></div>
+          <div class="xs" style="margin-top:4px">K3, F3. Terisi 74% dari 210</div></div>
+        <div style="text-align:right;width:58px"><div style="font-size:17px;font-weight:700;color:#A86A00">55</div><div class="xs">sisa petak</div></div>
+      </div>
+    </div>
+    <div class="note"><svg width="15" height="15" style="color:var(--ink-2)"><use href="#i-info"/></svg>
+      <span>Warna yang sama tampil di papan informasi halte. Status berubah seketika, tarif tidak.</span></div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 5. AKUN MOBILITAS DAN TARIF TERPADU
+     ===================================================================== -->
+<section class="screen" data-s="5" id="layar5">
+  <div class="sb"><span>08.44</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Akun Mobilitas</h1></div>
+
+    <!-- saldo, pola dari banner merah referensi -->
+    <div class="card" style="background:linear-gradient(135deg,#D9142F 0%,#B80A23 100%);color:#fff;box-shadow:0 6px 16px rgba(210,12,40,.22)">
+      <div class="pad" style="padding:14px">
+        <div class="row">
+          <div class="grow"><div style="font-size:11.5px;opacity:.85">Saldo</div><div style="font-size:24px;font-weight:700;letter-spacing:-.3px">Rp86.400</div></div>
+          <!-- cincin 90 menit -->
+          <div style="position:relative;width:64px;height:64px">
+            <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
+              <circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="1.9" transform="rotate(-90 32 32)"/></svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><b style="font-size:15px">89</b><span style="font-size:9px;opacity:.9">menit</span></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.16);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:11.5px;line-height:1.4">
+          <b>Tap aktif sampai 10.13.</b> Pindah ke feeder, K4 Ekspres, K3, K1, K2, dan sirkulator tanpa bayar lagi, termasuk QRIS Scan.</div>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:6px">Hari ini</h2>
+    <div class="card" style="padding:4px 14px">
+      <table class="tbl">
+        <tr><td><div class="t" style="font-size:12.5px;font-weight:500">Parkir PR1 Terminal Batubulan</div><div class="xs">08.38</div></td><td>Rp2.000</td></tr>
+        <tr><td><div class="t" style="font-size:12.5px;font-weight:500">Tap K4 Ekspres, 90 menit</div><div class="xs">08.43</div></td><td>Rp4.400</td></tr>
+        <tr><td><div class="t" style="font-size:12.5px;font-weight:500;color:#0B7A3C">Potongan P&amp;R</div><div class="xs">Tap pertama hari ini</div></td><td style="color:#0B7A3C">minus Rp2.000</td></tr>
+        <tr><td><div class="t" style="font-size:12.5px">Total hari ini</div></td><td style="font-size:13.5px">Rp4.400</td></tr>
+      </table>
+    </div>
+
+    <div class="card pad">
+      <div class="row"><div class="grow"><div class="t" style="font-size:13px">Batas biaya bulanan</div><div class="xs">Lewat batas, perjalanan berikutnya gratis</div></div>
+        <div style="text-align:right"><div style="font-size:13px;font-weight:700">Rp74.800</div><div class="xs">dari Rp120.000</div></div></div>
+      <div class="bar" style="margin-top:8px;height:6px"><i style="width:62%;background:var(--red)"></i></div>
+    </div>
+
+    <div class="card pad" style="box-shadow:0 0 0 1px #BFE6CF;background:#F6FCF8">
+      <div class="row">
+        <div style="width:34px;height:34px;border-radius:10px;background:var(--ok-50);display:flex;align-items:center;justify-content:center;color:var(--ok);flex:none"><svg width="19" height="19"><use href="#i-wallet"/></svg></div>
+        <div class="grow"><div class="t" style="font-size:13px">Kredit mobilitas pegawai</div><div class="xs">Pilot kantor pemerintah. 12 hari tanpa parkir</div></div>
+        <div style="font-size:15px;font-weight:700;color:#0B7A3C">Rp84.000</div>
+      </div>
+    </div>
+
+    <div class="card pad row" style="padding:11px 14px">
+      <span class="badge b-red" style="font-size:12px;padding:4px 9px">Rp2.000</span>
+      <div class="grow"><div class="t" style="font-size:12.5px">Tarif khusus</div><div class="xs">Pelajar, lansia, dan penyandang disabilitas, juga di feeder dan saat pindah</div></div>
+    </div>
+    <div class="card pad row" style="padding:12px 14px">
+      <svg width="20" height="20" style="color:var(--red)"><use href="#i-clock"/></svg>
+      <div class="grow t" style="font-size:13px">Riwayat perjalanan dan parkir</div>
+      <svg class="chev"><use href="#i-chev"/></svg>
+    </div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 6. JADWAL TARIF PARKIR
+     ===================================================================== -->
+<section class="screen" data-s="6" id="layar6">
+  <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Jadwal Tarif Parkir</h1></div>
+
+    <div class="seg" style="margin-bottom:10px">
+      <div class="on" style="text-align:center;padding:7px"><span class="t" style="font-size:12.5px">Sepeda motor</span></div>
+      <div style="text-align:center;padding:7px"><span class="t" style="font-size:12.5px;color:var(--mute)">Mobil</span></div>
+    </div>
+
+    <div class="card pad">
+      <div class="row"><div class="grow"><div class="xs" style="font-weight:600;color:var(--ok)">BERLAKU SEKARANG</div><div class="t">Tingkat 1, Kawasan Ubung</div></div><span class="badge b-ok">Aktif</span></div>
+      <table class="tbl" style="margin-top:6px">
+        <tr><td>Jam pertama</td><td>Rp2.000</td></tr>
+        <tr><td>Tiap jam berikutnya</td><td>Rp500</td></tr>
+        <tr><td>Maksimum per hari</td><td>Rp10.000</td></tr>
+        <tr><td>Contoh parkir kerja 9 jam</td><td>Rp6.000</td></tr>
+      </table>
+    </div>
+
+    <div class="card pad" style="box-shadow:0 0 0 1px #F3D9A6;background:#FFFCF5">
+      <div class="row" style="align-items:flex-start">
+        <svg width="20" height="20" style="color:#A86A00;flex:none;margin-top:1px"><use href="#i-cal"/></svg>
+        <div class="grow"><div class="xs" style="font-weight:600;color:#A86A00">JADWAL BERIKUTNYA</div>
+          <div class="t">Tingkat 2 mulai Senin, 5 Juli</div>
+          <div class="xs">Diumumkan 21 Juni, dua minggu sebelum berlaku. Gerbang layanan B sudah lolos</div></div>
+      </div>
+      <table class="tbl" style="margin-top:6px">
+        <tr><td>Jam pertama</td><td>Rp2.000</td></tr>
+        <tr><td>Tiap jam berikutnya</td><td>Rp1.000</td></tr>
+        <tr><td>Contoh parkir kerja 9 jam</td><td>Rp10.000</td></tr>
+      </table>
+    </div>
+
+    <!-- perbandingan 9 jam -->
+    <div class="card pad">
+      <div class="t" style="font-size:13px">Parkir kerja 9 jam dibanding TMD</div>
+      <div style="margin-top:8px;display:grid;grid-template-columns:66px 1fr 58px;row-gap:7px;align-items:center;font-size:11.5px">
+        <span class="xs">Tarif lama</span><div class="bar" style="height:10px"><i style="width:20%;background:#C9CDD4"></i></div><b style="text-align:right">Rp2.000</b>
+        <span class="xs">Tingkat 1</span><div class="bar" style="height:10px"><i style="width:60%;background:var(--warn)"></i></div><b style="text-align:right">Rp6.000</b>
+        <span class="xs">Tingkat 2</span><div class="bar" style="height:10px"><i style="width:100%;background:var(--full)"></i></div><b style="text-align:right">Rp10.000</b>
+        <span class="xs" style="color:#0B7A3C">TMD PP</span><div class="bar" style="height:10px"><i style="width:88%;background:var(--ok)"></i></div><b style="text-align:right;color:#0B7A3C">Rp8.800</b>
+      </div>
+      <div class="xs" style="margin-top:7px">TMD PP: pergi pulang, dua kali tap Rp4.400</div>
+    </div>
+
+    <div class="note"><svg width="15" height="15" style="color:var(--ink-2)"><use href="#i-info"/></svg>
+      <span>Tarif tidak pernah naik mendadak saat kawasan penuh. Ditinjau tiap tiga bulan, satu tingkat per peninjauan. Kendaraan penyandang disabilitas dan parkir di bawah satu jam memakai tarif dasar.</span></div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
+     LAYAR 7. TRANSPARANSI DANA PARKIR (OPSIONAL 4.6)
+     ===================================================================== -->
+<section class="screen" data-s="7" id="layar7">
+  <div class="sb"><span>08.30</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back"><use href="#i-back"/></svg><h1>Dana Parkir untuk Bus</h1></div>
+
+    <div class="card" style="background:linear-gradient(135deg,#D9142F 0%,#B80A23 100%);color:#fff;box-shadow:0 6px 16px rgba(210,12,40,.22)">
+      <div class="pad" style="padding:14px">
+        <div style="font-size:11.5px;opacity:.85">Retribusi parkir Kawasan Ubung, Juni</div>
+        <div style="font-size:24px;font-weight:700;letter-spacing:-.3px">Rp1,62 miliar</div>
+        <div style="height:8px;border-radius:5px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden"><div style="width:96%;height:100%;background:#fff;border-radius:5px"></div></div>
+        <div class="row" style="margin-top:6px;font-size:11px;opacity:.92"><span class="grow">96% dari kebutuhan layanan bulan ini</span><span>Rp1,69 miliar</span></div>
+        <div style="background:rgba(255,255,255,.16);border-radius:9px;padding:8px 10px;margin-top:10px;font-size:11.5px;line-height:1.4">Pendapatan bersih dialokasikan ke layanan TMD lewat Perwali. Kekurangan ditutup kerja sama TMD.</div>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:6px">Layanan yang dibiayai</h2>
+    <p class="secsub">Biaya operasi per tahun, total Rp20,3 miliar. Juga prioritas sinyal, transit berjadwal di Ubung, dan jam operasi sampai 21.00</p>
+    <div class="card" style="padding:2px 14px 2px">
+      <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span class="route r-k4e" style="min-width:38px">K4E</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">K4 Ekspres</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:100%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp5,6 M</b>
+      </div>
+      <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span class="route r-k3" style="min-width:38px">SRK</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">Sirkulator Zona 3</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:75%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp4,2 M</b>
+      </div>
+      <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span class="route r-f" style="min-width:38px">F3</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">Feeder F3</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:69%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp3,9 M</b>
+      </div>
+      <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span class="route r-f" style="min-width:38px">F2</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">Feeder F2</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:57%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp3,2 M</b>
+      </div>
+      <div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+        <span class="route r-k3" style="min-width:38px">K3</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">K3 lebih rapat</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:40%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp2,2 M</b>
+      </div>
+      <div class="row" style="padding:6px 0">
+        <span class="route r-f" style="min-width:38px">F1</span>
+        <div class="grow"><div class="t" style="font-size:12.5px">Feeder F1</div><div class="bar" style="height:5px;margin-top:4px"><i style="width:24%;background:var(--red)"></i></div></div>
+        <b style="font-size:12.5px;width:66px;text-align:right">Rp1,3 M</b>
+      </div>
+    </div>
+
+    <h2 class="sec" style="margin-top:4px">Hasil layanan bulan ini</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 16px 10px">
+      <div class="card pad" style="margin:0;padding:10px 12px"><div class="xs">Tunggu K4 di Batubulan</div><div style="font-size:17px;font-weight:700;color:#0B7A3C">4 menit</div><div class="xs">Target paling lama 5</div></div>
+      <div class="card pad" style="margin:0;padding:10px 12px"><div class="xs">Keterisian PR1</div><div style="font-size:17px;font-weight:700;color:#0B7A3C">63%</div><div class="xs">Target paling sedikit 60%</div></div>
+    </div>
+
+    <div class="note"><svg width="15" height="15" style="color:var(--ink-2)"><use href="#i-info"/></svg>
+      <span>Yang dihitung hanya retribusi tepi jalan dan lahan Pemkot. Parkir gedung swasta dikenai pajak dan tidak masuk angka ini.</span></div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<script>
+  const s = new URLSearchParams(location.search).get('s');
+  if (s) {
+    document.body.classList.add('single');
+    document.querySelectorAll('.screen').forEach(el => { if (el.dataset.s !== s) el.remove(); });
+  }
+</script>
+</body>
+</html>
