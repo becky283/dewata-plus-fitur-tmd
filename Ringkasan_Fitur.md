@@ -12,10 +12,10 @@ Fitur ini menempel pada aplikasi Trans Metro Dewata yang sudah ada. Warna, logo,
 | Path | Isi |
 | --- | --- |
 | `referensi_desain/` | Tangkapan layar aplikasi TMD (login, beranda, info rute) dan logo |
-| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Tanpa parameter: semua layar berjejer. `?s=1` sampai `?s=8`: satu layar statis untuk render PNG. `?app=1`: prototipe interaktif |
+| `sumber/layar_dewata_tmd.html` | Sumber desain yang bisa diedit. Tanpa parameter: semua layar berjejer. `?s=1` sampai `?s=9`: satu layar statis untuk render PNG. `?app=1`: prototipe interaktif |
 | `index.html` | Membuka prototipe interaktif (dipakai Vercel) |
 | `sumber/aset/logo_tmd.png` | Logo TMD |
-| `layar/01` sampai `08_*.png` | PNG setiap layar, 1080 x 2340 px |
+| `layar/01` sampai `09_*.png` | PNG setiap layar, 1080 x 2340 px |
 | `layar/00_gabungan_layar_1_sampai_5.png` | Gambar gabungan untuk Subbab 3.2.2, 5940 x 2550 px |
 
 Cara render ulang PNG (Edge headless, skala 3):
@@ -35,11 +35,12 @@ Senin pagi pukul 08.20, warga di Ketewel mendapat peringatan bahwa Kawasan Ubung
 | 1 | Beranda dengan kartu DEWATA+ | 4.1, 4.2 | Fitur lama tetap tampil (Semua Bus, Info Rute, Bus Terdekat, AR Shelter, dan di prototipe juga Tiket LAIT, banner Kartu Tarif Khusus, FAQ, Rute Offline). Fitur baru diberi label DEWATA+: peringatan, status Kawasan Ubung dengan prakiraan dan keyakinan, bus berikutnya, Akun Mobilitas |
 | 2 | Sebelum Berangkat | 4.2 | Notifikasi prakiraan penuh, empat saran berurutan, catatan bahwa jalan permukiman dan penyangga tidak pernah disarankan |
 | 3 | Rencana Perjalanan | 4.3 | Pilihan F2 (tanpa kendaraan, ditaruh pertama) dan P&R PR1, rangkaian rumah sampai tujuan dengan bus berikutnya di setiap simpul, info bus terusan K4 Ekspres ke K3 dan pindah di Ubung |
-| 4 | Status Kawasan | 4.1 | Legenda tiga warna, Kawasan Ubung, Cokroaminoto, Gatsu Barat dengan prakiraan +30 dan +60 menit dan keyakinan, sisa petak PR1 dan PR2 |
-| 5 | Akun Mobilitas | 4.5 | Saldo, tap 90 menit aktif, riwayat hari ini dengan potongan P&R, batas biaya bulanan, kredit mobilitas pegawai, tarif khusus, riwayat perjalanan dan parkir |
+| 4 | Status Kawasan | 4.1, 4.5 | Legenda tiga warna, Kawasan Ubung (78% sekarang, prakiraan 92% pukul 09.10), Cokroaminoto 78%, Gatsu Barat 54%, sisa petak PR1 dan PR2 dengan tombol Parkir + Bus |
+| 5 | Akun Mobilitas | 4.5 | Saldo, tap 90 menit aktif, riwayat hari ini dengan parkir dikembalikan otomatis, batas biaya bulanan, kredit mobilitas pegawai dengan penjelasan untuk siapa, didapat dari mana, dan dipakai untuk apa, tarif khusus, riwayat transaksi |
 | 6 | Jadwal Tarif Parkir | 4.4 | Tingkat 1 berlaku, jadwal tingkat 2 dengan tanggal mulai dan tanggal pengumuman, perbandingan parkir 9 jam dengan ongkos TMD |
 | 7 | Dana Parkir untuk Bus | 4.6 | Retribusi parkir bulan ini dibanding kebutuhan layanan, enam layanan yang dibiayai dengan biaya per tahun, dua indikator gerbang A, catatan retribusi dan pajak parkir swasta |
 | 8 | Info Rute (fitur lama) | 4.3 | Daftar rute K1B sampai K6B seperti aplikasi asli, ditambah K4 Ekspres Terminal Batubulan ke Terminal Ubung berlabel BARU |
+| 9 | Bayar Parkir Kawasan | 4.4 | Pilih lokasi resmi di Kawasan Ubung (Zona 3) dan motor atau mobil, tarif tingkat 1 dan 2, tarif berjalan yang terus naik, saran Pindah ke bus hemat RpX ke P&R atau perencana, bayar dari saldo atau QRIS |
 
 Belum dibuat: mode wisatawan dan persetujuan pencatatan anonim (bagian lain dari 4.6).
 
@@ -50,6 +51,8 @@ Dibuka seperti aplikasi biasa, penuh layar di HP dan satu kolom di tengah pada d
 Tarif mobil di tab Mobil (Tabel 4): tingkat 1 Rp3.000, Rp1.000 per jam berikutnya, maks Rp20.000, 9 jam Rp11.000. Tingkat 2 Rp4.000, Rp2.000, 9 jam Rp20.000.
 
 Rute F2 di prototipe: 08.23 berangkat, jalan 6 menit, F2 tiba 08.34, pindah di Terminal Batubulan 08.51, K4 Ekspres 08.53, tiba 09.15 (52 menit, Tabel 8, rincian ilustratif).
+
+Fitur tambahan di prototipe: layar Bayar Parkir (dari kartu Bayar parkir kawasan di Beranda) dengan tarif berjalan dan saran pindah ke bus, tombol Parkir + Bus di PR1 dan PR2 (juga dari tombol Mulai perjalanan pada rute P&R) yang menghasilkan satu tiket QR, dan Riwayat Transaksi yang mencatat pengembalian parkir. Saldo berubah sesuai transaksi. Label Prototipe konsep DEWATA+, angka ilustratif tampil di Beranda, Bayar Parkir, tiket, dan riwayat.
 
 ## Aturan yang dijaga
 
@@ -89,21 +92,27 @@ Rute F2 di prototipe: 08.23 berangkat, jalan 6 menit, F2 tiba 08.34, pindah di T
 | Dana untuk prioritas sinyal, transit berjadwal di Ubung, jam operasi sampai 21.00, lewat Perwali alokasi dan kerja sama TMD | 7 | PDF 3.1.3 Alokasi dana (A2) |
 | Target gerbang A: tunggu K4 di Batubulan paling lama 5 menit, keterisian PR1 paling sedikit 60% | 7 | PDF Tabel 16 |
 | Hanya retribusi yang dihitung, parkir gedung swasta dikenai pajak | 7 | PDF 3.2.3 Sumber dana per tahap |
+| Status Gambar 13: Ubung 92% penuh sekitar 09.10, Cokroaminoto 78%, Gatsu Barat 54%, P&R Batubulan 41% | 1, 2, 4, 9 | PDF Gambar 13 |
+| Tarif bayar parkir: T1 motor Rp2.000 + Rp500 per jam maks Rp10.000, mobil Rp3.000 + Rp1.000 maks Rp20.000. T2 motor Rp2.000 + Rp1.000, mobil Rp4.000 + Rp2.000 | 9 | PDF Tabel 4 |
+| Tiket Parkir + Bus: parkir Rp2.000, bus Rp4.400 berlaku 90 menit, Rp2.000 dikembalikan otomatis saat tap pertama, pulang pergi Rp8.800 | 4, 5 | PDF 3.1.3 P&R motor dan Satu tarif per perjalanan, Gambar 4 |
+| Kredit pegawai untuk pegawai kantor pemerintah yang datang tanpa kendaraan, dipakai untuk TMD | 5 | PDF 3.1.2 W1 (parking cash-out) |
 | Nama halte: Terminal Batubulan, Terminal Ubung, Gatsu 1, Gatsu Barat 1, SMP N 10 | semua | `Halte_TMD_2026.csv`, PDF Tabel 7 dan 8 |
 
 ### Angka ilustratif (beri label di keterangan gambar)
 
 | Angka | Layar | Keterangan |
 | --- | --- | --- |
-| Okupansi Kawasan Ubung 78%, 84%, 91%, Cokroaminoto 88%, 90%, 89%, Gatsu Barat +30 dan +60 menit, blok Gatsu 1 58% | 1, 2, 4 | Disusun agar sesuai pola Gambar 12 |
+| Okupansi Kawasan Ubung sekarang 78% dan 85% pukul 08.50, Cokroaminoto +30 dan +60 menit (81%, 83%), Gatsu Barat +30 dan +60 menit (59%, 63%) | 1, 2, 4, 9 | Disusun agar sesuai pola Gambar 12. Angka 92%, 78%, 54%, dan 41% mengikuti Gambar 13 |
 | Tingkat keyakinan tinggi dan sedang | 1, 2, 4 | Ilustrasi tampilan |
 | Terisi PR1 41% (sisa 224 petak), PR2 74% (sisa 55 petak) | 2, 3, 4 | 41% mengikuti Gambar 13, sisa dihitung dari petak awal Tabel 7 |
 | Halte F2 Ketewel 350 m dari rumah, F2 tiba 4 menit lalu 14 menit, K4 Ekspres 2 menit lalu 6 menit | 1, 2 | Nama halte feeder belum ada di data |
 | Rincian 40 menit: motor 13, jalan 3, tunggu 2, K4 Ekspres 20, jalan 2. Jam 08.25 sampai 09.05 | 3 | Total sama dengan Tabel 8, pembagiannya ilustratif |
-| Blok hijau Gatsu 1, 300 m dari halte Gatsu 1 | 2 | Ilustrasi saran ketiga |
+| Saran blok hijau Gatsu Barat, jalan kaki 350 m ke tujuan | 2, 9 | Mengikuti Gambar 13 |
 | Saldo Rp86.400, batas bulanan Rp120.000 dengan pemakaian Rp74.800 | 1, 5 | Besaran batas bulanan belum ditetapkan di PDF |
 | Tanggal tingkat 2 mulai Senin 5 Juli, diumumkan 21 Juni | 6 | Tanggal belum ditetapkan, linimasa memakai bulan ke-24 |
 | Retribusi Juni Rp1,62 miliar (96% kebutuhan), tunggu K4 4 menit, keterisian PR1 63% | 7 | Ilustrasi capaian, petak retribusi aktual perlu divalidasi (Lampiran B) |
+| Kredit Rp7.000 per hari | 5 | Ilustrasi, dari Rp84.000 untuk 12 hari di Gambar 13 |
+| Lokasi Blok Cokroaminoto dan Blok SMP N 10, simulasi tarif berjalan dipercepat, kode tiket DWT-PR1-2806-0845 | 4, 9 | Ilustrasi |
 
 ## Usulan keterangan gambar
 

@@ -9,7 +9,7 @@
 <!--
   Sumber desain layar fitur DEWATA+ untuk aplikasi TMD.
   Buka file ini di browser untuk melihat semua layar.
-  Tambahkan ?s=1 sampai ?s=8 di URL untuk menampilkan satu layar saja (dipakai saat render PNG).
+  Tambahkan ?s=1 sampai ?s=9 di URL untuk menampilkan satu layar saja (dipakai saat render PNG).
   Tambahkan ?app=1 untuk prototipe interaktif.
   Author: Radithya
 -->
@@ -191,6 +191,23 @@
   body.app #layar1 .qm [data-act="lama"]{color:var(--mute)}
   body.app #layar1 .qm [data-act="lama"]::after{content:"Sudah ada";top:35px;font-size:9.5px;padding:3px 7px}
 
+  .kredit{margin-top:10px;border-top:1px solid #D6EFE0;padding-top:8px;display:flex;flex-direction:column;gap:5px}
+  .kredit div{font-size:11px;color:var(--ink-2);line-height:1.4;display:grid;grid-template-columns:58px 1fr}
+  .kredit b{color:#0B7A3C;font-weight:600}
+  .pbtn{display:inline-flex;align-items:center;gap:5px;margin-top:7px;background:var(--red);color:#fff;font-size:11.5px;font-weight:600;border-radius:8px;padding:5px 10px}
+  .opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .opt:last-child{border-bottom:0}
+  .opt .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #C9CDD4;flex:none}
+  .opt.on .rd{box-shadow:inset 0 0 0 5px var(--red)}
+  .big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .qrbig{width:168px;height:168px;margin:6px auto;background:#fff;border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(13,1fr);gap:1.5px;box-shadow:0 0 0 1px var(--line)}
+  .qrbig i{background:#1d1f24;border-radius:1px}
+  .qrbig i.w{background:transparent}
+  .chk{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.4;padding:4px 0}
+  .chk i{width:16px;height:16px;border-radius:50%;flex:none;margin-top:1px;background:#E3E6EC}
+  .chk i.ok{background:var(--ok)}
+  .ilus{font-size:10.5px;color:var(--mute);text-align:center;padding:10px 16px 14px}
+
   /* pop-up bawah */
   .dim{position:absolute;inset:0;background:rgba(20,22,28,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
   .dim.show{opacity:1;pointer-events:auto}
@@ -305,8 +322,8 @@
       </div>
       <div class="fc">
         <div style="background:var(--warn-50)">Sekarang<b>78%</b></div>
-        <div style="background:var(--warn-50)">08.50<b>84%</b></div>
-        <div style="background:var(--full-50)">09.20<b style="color:#B8231F">91%</b></div>
+        <div style="background:var(--warn-50)">08.50<b>85%</b></div>
+        <div style="background:var(--full-50)">09.10<b style="color:#B8231F">92%</b></div>
       </div>
       <div class="xs" style="margin-top:8px;display:flex;align-items:center"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan prakiraan tinggi</div>
     </div>
@@ -326,9 +343,14 @@
       </div>
     </div>
 
+    <div class="card pad row tap" data-go="9" style="padding:11px 14px">
+      <div style="width:34px;height:34px;border-radius:10px;background:#EEF4FF;display:flex;align-items:center;justify-content:center;color:var(--blue);flex:none"><svg width="19" height="19"><use href="#i-p"/></svg></div>
+      <div class="grow"><div class="t" style="font-size:13px">Bayar parkir kawasan <span class="tagd">DEWATA+</span></div><div class="xs">Kawasan Ubung, tarif tingkat 1 berlaku</div></div>
+      <svg class="chev"><use href="#i-chev"/></svg>
+    </div>
     <div class="card pad row tap" data-go="5" style="padding:11px 14px">
       <div style="width:34px;height:34px;border-radius:10px;background:var(--red-50);display:flex;align-items:center;justify-content:center;color:var(--red);flex:none"><svg width="19" height="19"><use href="#i-wallet"/></svg></div>
-      <div class="grow"><div class="t" style="font-size:13px">Akun Mobilitas <span class="tagd">DEWATA+</span></div><div class="xs">Saldo Rp86.400. Tap Rp4.400 untuk 90 menit</div></div>
+      <div class="grow"><div class="t" style="font-size:13px">Akun Mobilitas <span class="tagd">DEWATA+</span></div><div class="xs">Saldo <span class="saldoTxt">Rp86.400</span>. Tap Rp4.400 untuk 90 menit</div></div>
       <svg class="chev"><use href="#i-chev"/></svg>
     </div>
 
@@ -367,7 +389,7 @@
         <div class="grow"><div class="t" style="font-size:14px;font-weight:500">Rute Offline</div><div class="s">Lihat dan unduh rute offline.</div></div>
         <svg class="chev"><use href="#i-chev"/></svg>
       </div>
-      <div style="height:10px"></div>
+      <div class="ilus">Prototipe konsep DEWATA+, angka ilustratif</div>
     </div>
   </div>
   <div class="nav">
@@ -394,7 +416,7 @@
           <span class="xs" style="margin-left:auto">Senin 08.20</span>
         </div>
         <div style="font-size:14.5px;font-weight:600;margin-top:7px;line-height:1.3">Kawasan Ubung diperkirakan penuh pukul 09.10</div>
-        <div class="s" style="margin-top:3px">Okupansi 78% sekarang, naik ke lebih dari 85% dalam sekitar 50 menit.</div>
+        <div class="s" style="margin-top:3px">Okupansi 78% sekarang, diperkirakan 92% pukul 09.10.</div>
         <div class="row" style="margin-top:8px;gap:6px">
           <span class="badge b-grey"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan tinggi</span>
           <span class="badge b-grey">Tarif hari ini tetap tingkat 1</span>
@@ -427,8 +449,8 @@
     <div class="card sg tap" data-pick="blok" data-go="4">
       <div class="num" style="background:var(--warn)">3</div>
       <div class="grow">
-        <div class="t">Blok hijau Gatsu 1 di dalam kawasan</div>
-        <div class="s">Okupansi 58%, 300 m dari halte Gatsu 1</div>
+        <div class="t">Blok hijau Gatsu Barat di dalam kawasan</div>
+        <div class="s">Okupansi 54%, jalan kaki 350 m ke tujuan</div>
         <div class="sg-meta"><span class="badge b-ok"><span class="dot d-ok"></span>Lega</span><span class="badge b-grey">Tarif tingkat 1</span></div>
       </div>
     </div>
@@ -578,24 +600,24 @@
     <!-- kawasan -->
     <div class="card pad tap" data-go="2">
       <div class="row"><div class="grow"><div class="t">Kawasan Ubung</div><div class="xs">Halte K3 dan K4</div></div>
-        <div style="text-align:right"><div style="font-size:17px;font-weight:700;color:#A86A00">78%</div></div></div>
+        <div style="text-align:right"><div style="font-size:17px;font-weight:700;color:#B8231F">92%</div><div class="xs">prakiraan 09.10</div></div></div>
       <div class="fc">
         <div style="background:var(--warn-50)">Sekarang<b>78%</b></div>
-        <div style="background:var(--warn-50)">+30 menit<b>84%</b></div>
-        <div style="background:var(--full-50)">+60 menit<b style="color:#B8231F">91%</b></div>
+        <div style="background:var(--warn-50)">08.50<b>85%</b></div>
+        <div style="background:var(--full-50)">09.10<b style="color:#B8231F">92%</b></div>
       </div>
       <div class="row" style="margin-top:8px"><span class="xs grow" style="color:#B8231F;font-weight:600">Penuh sekitar 09.10</span><span class="xs" style="display:flex;align-items:center"><span class="conf c3"><i></i><i></i><i></i></span>Keyakinan tinggi</span></div>
     </div>
 
     <div class="card pad">
       <div class="row"><div class="grow"><div class="t">Cokroaminoto</div><div class="xs">Halte K3</div></div>
-        <div style="font-size:17px;font-weight:700;color:#B8231F">88%</div></div>
+        <div style="font-size:17px;font-weight:700;color:#A86A00">78%</div></div>
       <div class="fc">
-        <div style="background:var(--full-50)">Sekarang<b>88%</b></div>
-        <div style="background:var(--full-50)">+30 menit<b>90%</b></div>
-        <div style="background:var(--full-50)">+60 menit<b>89%</b></div>
+        <div style="background:var(--warn-50)">Sekarang<b>78%</b></div>
+        <div style="background:var(--warn-50)">+30 menit<b>81%</b></div>
+        <div style="background:var(--warn-50)">+60 menit<b>83%</b></div>
       </div>
-      <div class="row" style="margin-top:8px"><span class="xs grow">Penuh, pilih bus atau blok hijau</span><span class="xs" style="display:flex;align-items:center"><span class="conf c2"><i></i><i></i><i></i></span>Keyakinan sedang</span></div>
+      <div class="row" style="margin-top:8px"><span class="xs grow">Mulai padat</span><span class="xs" style="display:flex;align-items:center"><span class="conf c2"><i></i><i></i><i></i></span>Keyakinan sedang</span></div>
     </div>
 
     <div class="card pad">
@@ -610,13 +632,13 @@
     </div>
 
     <h2 class="sec" style="margin-top:8px">Parkir dan naik bus (P&amp;R)</h2>
-    <p class="secsub">Parkir Rp2.000, dikembalikan saat tap pertama</p>
+    <p class="secsub">Satu tiket untuk parkir dan bus. Parkir Rp2.000 dikembalikan saat tap pertama</p>
     <div class="card">
       <div class="pad row" style="padding-bottom:9px">
         <svg width="26" height="26" style="color:var(--blue)"><use href="#i-p"/></svg>
         <div class="grow"><div class="t" style="font-size:13px">PR1 Terminal Batubulan</div>
           <div class="bar" style="margin-top:6px;height:6px"><i style="width:41%;background:var(--ok)"></i></div>
-          <div class="xs" style="margin-top:4px">K4 Ekspres, F1, F2. Terisi 41% dari 380</div></div>
+          <div class="xs" style="margin-top:4px">K4 Ekspres, F1, F2. Terisi 41% dari 380</div><span class="pbtn tap" data-act="tiket" data-pr="PR1"><svg width="13" height="13"><use href="#i-bus"/></svg>Parkir + Bus</span></div>
         <div style="text-align:right;width:58px"><div style="font-size:17px;font-weight:700;color:#0B7A3C">224</div><div class="xs">sisa petak</div></div>
       </div>
       <div style="border-top:1px solid var(--line);margin:0 14px"></div>
@@ -624,7 +646,7 @@
         <svg width="26" height="26" style="color:var(--blue)"><use href="#i-p"/></svg>
         <div class="grow"><div class="t" style="font-size:13px">PR2 Gatsu Barat 1</div>
           <div class="bar" style="margin-top:6px;height:6px"><i style="width:74%;background:var(--warn)"></i></div>
-          <div class="xs" style="margin-top:4px">K3, F3. Terisi 74% dari 210</div></div>
+          <div class="xs" style="margin-top:4px">K3, F3. Terisi 74% dari 210</div><span class="pbtn tap" data-act="tiket" data-pr="PR2"><svg width="13" height="13"><use href="#i-bus"/></svg>Parkir + Bus</span></div>
         <div style="text-align:right;width:58px"><div style="font-size:17px;font-weight:700;color:#A86A00">55</div><div class="xs">sisa petak</div></div>
       </div>
     </div>
@@ -646,7 +668,7 @@
     <div class="card" style="background:linear-gradient(135deg,#D9142F 0%,#B80A23 100%);color:#fff;box-shadow:0 6px 16px rgba(210,12,40,.22)">
       <div class="pad" style="padding:14px">
         <div class="row">
-          <div class="grow"><div style="font-size:11.5px;opacity:.85">Saldo</div><div style="font-size:24px;font-weight:700;letter-spacing:-.3px">Rp86.400</div></div>
+          <div class="grow"><div style="font-size:11.5px;opacity:.85">Saldo</div><div style="font-size:24px;font-weight:700;letter-spacing:-.3px" class="saldoTxt">Rp86.400</div></div>
           <!-- cincin 90 menit -->
           <div style="position:relative;width:64px;height:64px">
             <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="6"/>
@@ -664,7 +686,7 @@
       <table class="tbl">
         <tr><td><div class="t" style="font-size:12.5px;font-weight:500">Parkir PR1 Terminal Batubulan</div><div class="xs">08.38</div></td><td>Rp2.000</td></tr>
         <tr><td><div class="t" style="font-size:12.5px;font-weight:500">Tap K4 Ekspres, 90 menit</div><div class="xs">08.43</div></td><td>Rp4.400</td></tr>
-        <tr><td><div class="t" style="font-size:12.5px;font-weight:500;color:#0B7A3C">Potongan P&amp;R</div><div class="xs">Tap pertama hari ini</div></td><td style="color:#0B7A3C">minus Rp2.000</td></tr>
+        <tr><td><div class="t" style="font-size:12.5px;font-weight:500;color:#0B7A3C">Parkir dikembalikan otomatis</div><div class="xs">Tap pertama di bus hari ini</div></td><td style="color:#0B7A3C">minus Rp2.000</td></tr>
         <tr><td><div class="t" style="font-size:12.5px">Total hari ini</div></td><td style="font-size:13.5px">Rp4.400</td></tr>
       </table>
     </div>
@@ -678,8 +700,13 @@
     <div class="card pad" style="box-shadow:0 0 0 1px #BFE6CF;background:#F6FCF8">
       <div class="row">
         <div style="width:34px;height:34px;border-radius:10px;background:var(--ok-50);display:flex;align-items:center;justify-content:center;color:var(--ok);flex:none"><svg width="19" height="19"><use href="#i-wallet"/></svg></div>
-        <div class="grow"><div class="t" style="font-size:13px">Kredit mobilitas pegawai</div><div class="xs">Pilot kantor pemerintah. 12 hari tanpa parkir</div></div>
+        <div class="grow"><div class="t" style="font-size:13px">Kredit mobilitas pegawai</div><div class="xs">Bulan ini 12 hari tanpa parkir</div></div>
         <div style="font-size:15px;font-weight:700;color:#0B7A3C">Rp84.000</div>
+      </div>
+      <div class="kredit">
+        <div><b>Untuk</b>Pegawai kantor pemerintah di kawasan tujuan yang ikut pilot parkir pegawai</div>
+        <div><b>Didapat</b>Setiap hari datang tanpa kendaraan. Rp7.000 per hari (ilustrasi)</div>
+        <div><b>Dipakai</b>Bayar ongkos TMD, termasuk feeder dan pindah bus</div>
       </div>
     </div>
 
@@ -830,6 +857,80 @@
 </section>
 
 <!-- =====================================================================
+     LAYAR 9. BAYAR PARKIR KAWASAN W (ZONA 3)
+     ===================================================================== -->
+<section class="screen" data-s="9" id="layar9">
+  <div class="sb"><span>08.20</span><span class="r"><svg width="17" height="11"><use href="#i-sig"/></svg><svg width="15" height="11"><use href="#i-wifi"/></svg><svg width="24" height="11"><use href="#i-bat"/></svg></span></div>
+  <div class="content">
+    <div class="apphead"><svg class="back tap" data-back="1"><use href="#i-back"/></svg><h1>Bayar Parkir</h1></div>
+
+    <div class="card pad row" style="padding:11px 14px">
+      <div class="grow"><div class="t" style="font-size:13px">Kawasan Ubung, Zona 3</div><div class="xs">Tingkat 2 mulai Senin, 5 Juli</div></div>
+      <span class="badge b-ok">Tingkat 1 berlaku</span>
+    </div>
+
+    <div id="pkForm">
+      <h2 class="sec" style="margin-top:4px">Lokasi parkir</h2>
+      <p class="secsub">Hanya lokasi resmi di dalam kawasan</p>
+      <div class="card">
+      <div class="opt tap on" data-loc="Blok Gatsu Barat"><span class="rd"></span>
+        <div class="grow"><div class="t" style="font-size:13px">Blok Gatsu Barat</div><div class="xs">Jalan kaki 350 m ke SMP N 10</div></div><span class="badge b-ok"><span class="dot d-ok"></span>54%</span></div>
+      <div class="opt tap" data-loc="Blok Cokroaminoto"><span class="rd"></span>
+        <div class="grow"><div class="t" style="font-size:13px">Blok Cokroaminoto</div><div class="xs">Dekat halte K3</div></div><span class="badge b-warn"><span class="dot d-warn"></span>78%</span></div>
+      <div class="opt tap" data-loc="Blok SMP N 10"><span class="rd"></span>
+        <div class="grow"><div class="t" style="font-size:13px">Blok SMP N 10</div><div class="xs">Prakiraan penuh pukul 09.10</div></div><span class="badge b-full"><span class="dot d-full"></span>92%</span></div>
+      </div>
+
+      <h2 class="sec" style="margin-top:4px">Kendaraan</h2>
+      <div class="seg" style="margin-top:6px">
+        <div class="on tap" data-pveh="motor" style="text-align:center;padding:7px"><span class="t" style="font-size:12.5px">Sepeda motor</span></div>
+        <div class="tap" data-pveh="mobil" style="text-align:center;padding:7px"><span class="t" style="font-size:12.5px;color:var(--mute)">Mobil</span></div>
+      </div>
+      <div class="card pad">
+        <div class="row"><span class="xs grow" style="font-weight:600;color:var(--ok)">SEKARANG, TINGKAT 1</span></div>
+        <div class="t" style="font-size:12.5px;margin-top:2px" id="pkT1">Rp2.000 jam pertama, Rp500 per jam berikutnya, maks Rp10.000 per hari</div>
+        <div class="row" style="margin-top:8px"><span class="xs grow" style="font-weight:600;color:#A86A00">MULAI 5 JULI, TINGKAT 2</span></div>
+        <div class="s" style="margin-top:2px" id="pkT2">Rp2.000 jam pertama, Rp1.000 per jam berikutnya, maks Rp10.000 per hari</div>
+        <div class="xs" style="margin-top:8px">Parkir di bawah satu jam dan kendaraan penyandang disabilitas memakai tarif dasar.</div>
+      </div>
+      <div style="margin:0 16px 14px"><div class="btn btn-red tap" data-act="pkStart">Mulai parkir</div></div>
+    </div>
+
+    <div id="pkRun" style="display:none">
+      <div class="card pad" style="text-align:center;padding:16px 14px">
+        <div class="xs" id="pkWhere">Blok Gatsu Barat, sepeda motor</div>
+        <div class="big" id="pkCost" style="margin-top:4px">Rp2.000</div>
+        <div class="s" id="pkDur">0 jam 0 menit</div>
+        <div class="bar" style="margin-top:10px;height:6px"><i id="pkBar" style="width:20%;background:var(--warn)"></i></div>
+        <div class="row xs" style="margin-top:4px"><span class="grow" style="text-align:left">Tarif berjalan</span><span id="pkMax">maks Rp10.000</span></div>
+        <div class="xs" style="margin-top:6px">Simulasi dipercepat, 1 detik sama dengan 5 menit</div>
+      </div>
+      <div class="card pad" style="box-shadow:0 0 0 1px #BFE6CF;background:#F6FCF8">
+        <div class="t" style="font-size:13.5px;color:#0B7A3C" id="pkHemat">Pindah ke bus, hemat Rp6.000</div>
+        <div class="s" id="pkHematTx" style="margin-top:3px">Parkir kerja 9 jam di sini Rp6.000. Lewat P&amp;R PR1, parkir Rp2.000 dikembalikan saat tap bus.</div>
+        <div class="row" style="gap:8px;margin-top:10px">
+          <div class="btn btn-ghost tap grow" data-act="tiket" data-pr="PR1" style="height:36px;font-size:12.5px">Parkir + Bus di PR1</div>
+          <div class="btn btn-ghost tap grow" data-go="3" data-tab="pr" style="height:36px;font-size:12.5px">Rencana perjalanan</div>
+        </div>
+      </div>
+      <div style="margin:0 16px 14px"><div class="btn btn-dark tap" data-act="pkStop">Selesai parkir</div></div>
+    </div>
+
+    <div id="pkDone" style="display:none">
+      <div class="card pad" style="text-align:center;padding:18px 14px">
+        <div style="width:44px;height:44px;border-radius:50%;background:var(--ok);margin:0 auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:700">&#10003;</div>
+        <div class="t" style="margin-top:8px">Parkir lunas</div>
+        <div class="big" id="pkPaid">Rp2.500</div>
+        <div class="s" id="pkPaidTx">Dibayar dari saldo</div>
+      </div>
+      <div style="margin:0 16px 14px"><div class="btn btn-ghost tap" data-act="pkReset">Parkir lagi</div></div>
+    </div>
+    <div class="ilus">Prototipe konsep DEWATA+, angka ilustratif</div>
+  </div>
+  <div class="homebar"></div>
+</section>
+
+<!-- =====================================================================
      LAYAR 8. INFO RUTE (FITUR LAMA, DENGAN K4 EKSPRES DEWATA+)
      ===================================================================== -->
 <section class="screen" data-s="8" id="layar8">
@@ -906,7 +1007,7 @@
     document.querySelectorAll('.screen').forEach(sc => wrap.appendChild(sc));
 
     // layar 6 dan 7 menjadi pop-up bawah
-    const sheetTitles = {6:'Jadwal Tarif Parkir', 7:'Dana Parkir untuk Bus'};
+    const sheetTitles = {6:'Jadwal Tarif Parkir', 7:'Dana Parkir untuk Bus', tiket:'Tiket Parkir + Bus', bayar:'Bayar Parkir', riwayat:'Riwayat Transaksi'};
     const sheetBody = document.createElement('div'); sheetBody.className = 'sb2';
     ['6','7'].forEach(k => {
       const sec = wrap.querySelector(`.screen[data-s="${k}"]`);
@@ -932,6 +1033,7 @@
         <div class="tip" id="tip"><div class="step" id="tStep"></div><div class="tt" id="tTitle"></div><div class="tx" id="tText"></div>
           <div class="dots" id="tDots"></div>
           <div class="act"><span class="sk" id="tSkip">Lewati</span><span class="bk" id="tBack">Kembali</span><span class="nx" id="tNext">Lanjut</span></div></div></div>`);
+    ['tiket','bayar','riwayat'].forEach(k => { const d = document.createElement('div'); d.id = 'layar' + k; sheetBody.appendChild(d); });
     wrap.querySelector('#sheet').appendChild(sheetBody);
     B.prepend(wrap);
 
@@ -961,11 +1063,119 @@
       sheetBody.querySelectorAll(':scope > div[id]').forEach(d => d.classList.toggle('on', d.id === 'layar' + k));
       sheetBody.scrollTop = 0; sheet.classList.add('show'); dim.classList.add('show'); push.classList.remove('show'); fabSync();
     }
-    function closeSheet(){ sheetOpen = null; sheet.classList.remove('show'); dim.classList.remove('show'); fabSync(); }
+    function closeSheet(){ if (sheetOpen === 'bayar' && pk.state === 'pay') pk.state = 'run'; sheetOpen = null; sheet.classList.remove('show'); dim.classList.remove('show'); fabSync(); }
     function go(n){ n = String(n); if (n === '6' || n === '7') openSheet(n); else { closeSheet(); show(n, false); } }
     function back(){ show(hist.pop() || '1', true); }
     wrap.querySelectorAll('.screen').forEach(sc => sc.classList.toggle('active', sc.dataset.s === '1'));
     dim.addEventListener('click', closeSheet); $('shX').addEventListener('click', closeSheet);
+
+
+    // ---------- data transaksi, saldo, tarif (sumber: PDF Tabel 4 dan 3.1.3)
+    const fmt = n => 'Rp' + Math.abs(n).toLocaleString('id-ID');
+    const TARIF = {motor:{t1:[2000,500,10000], t2:[2000,1000,10000]}, mobil:{t1:[3000,1000,20000], t2:[4000,2000,20000]}};
+    const biaya = (v, menit, tier) => { const [a,b,m] = TARIF[v][tier || 't1']; const jam = Math.max(1, Math.ceil(menit / 60)); return Math.min(m, a + b * (jam - 1)); };
+    let saldo = 86400, jam = 8 * 60 + 44;
+    const now = () => { jam += 1; return String(Math.floor(jam / 60)).padStart(2, '0') + '.' + String(jam % 60).padStart(2, '0'); };
+    const trx = [
+      {t:'08.43', l:'Parkir PR1 dikembalikan otomatis', s:'Tap pertama di K4 Ekspres', a:2000},
+      {t:'08.43', l:'Tap K4 Ekspres, 90 menit', s:'Halte Terminal Batubulan', a:-4400},
+      {t:'08.38', l:'Parkir PR1 Terminal Batubulan', s:'P&R motor', a:-2000},
+      {t:'Kemarin 17.12', l:'Tap K4 Ekspres, 90 menit', s:'Terminal Ubung', a:-4400},
+      {t:'Kemarin 07.52', l:'Parkir PR1 dikembalikan otomatis', s:'Tap pertama di K4 Ekspres', a:2000},
+      {t:'Kemarin 07.52', l:'Tap K4 Ekspres, 90 menit', s:'Halte Terminal Batubulan', a:-4400},
+      {t:'Kemarin 07.47', l:'Parkir PR1 Terminal Batubulan', s:'P&R motor', a:-2000},
+    ];
+    function setSaldo(d){ saldo += d; document.querySelectorAll('.saldoTxt').forEach(e => e.textContent = fmt(saldo)); }
+    function addTrx(l, sub, a){ trx.unshift({t:now(), l, s:sub, a}); }
+    function renderRiwayat(){
+      $('layarriwayat').innerHTML = `<div class="card" style="padding:2px 14px">${trx.map(x => `
+        <div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)">
+          <div class="grow"><div class="t" style="font-size:12.5px;font-weight:500${x.a > 0 ? ';color:#0B7A3C' : ''}">${x.l}</div><div class="xs">${x.t}. ${x.s}</div></div>
+          <b style="font-size:12.5px;${x.a > 0 ? 'color:#0B7A3C' : ''}">${x.a > 0 ? 'plus ' : ''}${fmt(x.a)}</b></div>`).join('')}</div>
+        <div class="ilus">Prototipe konsep DEWATA+, angka ilustratif</div>`;
+    }
+
+    // ---------- tiket gabungan Parkir + Bus
+    const PR = {PR1:{n:'PR1 Terminal Batubulan', l:'K4 Ekspres, F1, F2', sisa:224}, PR2:{n:'PR2 Gatsu Barat 1', l:'K3, F3', sisa:55}};
+    const tk = {pr:'PR1', m:'saldo', st:'baru'};
+    function renderTiket(){
+      const P = PR[tk.pr];
+      let h = `<div class="card pad row" style="padding:11px 14px"><svg width="26" height="26" style="color:var(--blue);flex:none"><use href="#i-p"/></svg>
+        <div class="grow"><div class="t" style="font-size:13px">${P.n}</div><div class="xs">${P.l}. Sisa ${P.sisa} petak</div></div></div>`;
+      if (tk.st === 'baru') {
+        h += `<div class="card" style="padding:4px 14px"><table class="tbl">
+          <tr><td>Parkir motor di ${tk.pr}</td><td>Rp2.000</td></tr>
+          <tr><td>Bus, berlaku 90 menit<div class="xs">Feeder, K4 Ekspres, K3, K1, K2, sirkulator</div></td><td>Rp4.400</td></tr>
+          <tr><td style="color:#0B7A3C">Parkir dikembalikan otomatis<div class="xs">Saat tap pertama di bus</div></td><td style="color:#0B7A3C">minus Rp2.000</td></tr>
+          <tr><td><b>Biaya bersih berangkat</b></td><td>Rp4.400</td></tr>
+          <tr><td><b>Total pulang pergi</b><div class="xs">Bus dua kali, parkir kembali</div></td><td>Rp8.800</td></tr></table></div>
+          <h2 class="sec" style="margin-top:4px">Bayar dengan</h2>
+          <div class="card" style="margin-top:6px">
+            <div class="opt tap${tk.m === 'saldo' ? ' on' : ''}" data-act="tkM" data-m="saldo"><span class="rd"></span><div class="grow t" style="font-size:13px">Saldo akun</div><span class="xs saldoTxt">${fmt(saldo)}</span></div>
+            <div class="opt tap${tk.m === 'qris' ? ' on' : ''}" data-act="tkM" data-m="qris"><span class="rd"></span><div class="grow t" style="font-size:13px">QRIS</div><span class="xs">Semua e-wallet dan bank</span></div></div>
+          <div style="margin:0 16px 6px"><div class="btn btn-red tap" data-act="tkBuy">Bayar Rp6.400</div></div>
+          <div class="xs" style="text-align:center;padding:0 16px 8px">Rp2.000 kembali ke saldo saat tap pertama, jadi bersih Rp4.400</div>`;
+      } else {
+        h += `<div class="card pad" style="text-align:center">
+          <div class="t">Satu tiket untuk keluar parkir dan naik bus</div>
+          <div class="qrbig"><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i></div>
+          <div class="xs">DWT-${tk.pr}-2806-0845. Tunjukkan di gerbang ${tk.pr} dan validator bus</div></div>
+          <div class="card pad">
+            <div class="chk"><i class="ok"></i><span>Parkir ${tk.pr} dibayar Rp2.000</span></div>
+            <div class="chk"><i class="ok"></i><span>Bus Rp4.400, berlaku 90 menit sejak tap pertama</span></div>
+            <div class="chk"><i class="${tk.st === 'tap' ? 'ok' : ''}"></i><span>${tk.st === 'tap' ? 'Rp2.000 parkir sudah dikembalikan ke saldo' : 'Rp2.000 parkir dikembalikan otomatis saat tap pertama di bus'}</span></div></div>
+          ${tk.st === 'tap' ? `<div style="margin:0 16px 10px"><div class="btn btn-ghost tap" data-act="riwayat">Lihat riwayat transaksi</div></div>`
+            : `<div style="margin:0 16px 10px"><div class="btn btn-red tap" data-act="tkTap">Simulasikan tap di bus</div></div>`}`;
+      }
+      $('layartiket').innerHTML = h + '<div class="ilus">Prototipe konsep DEWATA+, angka ilustratif</div>';
+    }
+    function openTiket(pr){ tk.pr = pr; tk.st = 'baru'; renderTiket(); openSheet('tiket'); }
+
+    // ---------- bayar parkir kawasan
+    const pk = {loc:'Blok Gatsu Barat', veh:'motor', min:0, timer:null, state:'form', m:'saldo'};
+    function pkTarif(){
+      const [a,b,m] = TARIF[pk.veh].t1, [a2,b2,m2] = TARIF[pk.veh].t2;
+      $('pkT1').textContent = `${fmt(a)} jam pertama, ${fmt(b)} per jam berikutnya, maks ${fmt(m)} per hari`;
+      $('pkT2').textContent = `${fmt(a2)} jam pertama, ${fmt(b2)} per jam berikutnya, maks ${fmt(m2)} per hari`;
+      $('layar9').querySelectorAll('[data-pveh]').forEach(x => { const on = x.dataset.pveh === pk.veh; x.classList.toggle('on', on); x.querySelector('span').style.color = on ? '' : 'var(--mute)'; });
+    }
+    function pkView(v){ ['pkForm','pkRun','pkDone'].forEach(id => $(id).style.display = id === v ? '' : 'none'); $('layar9').querySelector('.content').scrollTop = 0; }
+    function pkTick(){
+      const c = biaya(pk.veh, pk.min), m = TARIF[pk.veh].t1[2];
+      $('pkCost').textContent = fmt(c);
+      $('pkDur').textContent = `${Math.floor(pk.min / 60)} jam ${pk.min % 60} menit`;
+      $('pkBar').style.width = Math.round(c / m * 100) + '%';
+      $('pkBar').style.background = c >= m ? 'var(--full)' : 'var(--warn)';
+    }
+    function pkStart(){
+      pk.min = 0; pk.state = 'run';
+      $('pkWhere').textContent = `${pk.loc}, ${pk.veh === 'motor' ? 'sepeda motor' : 'mobil'}`;
+      $('pkMax').textContent = 'maks ' + fmt(TARIF[pk.veh].t1[2]);
+      const kerja = biaya(pk.veh, 540);
+      $('pkHemat').textContent = 'Pindah ke bus, hemat ' + fmt(kerja);
+      $('pkHematTx').textContent = `Parkir kerja 9 jam di sini ${fmt(kerja)}. Lewat P&R PR1, parkir Rp2.000 dikembalikan saat tap bus.`;
+      pkTick(); pkView('pkRun');
+      clearInterval(pk.timer); pk.timer = setInterval(() => { if (pk.state === 'run') { pk.min += 5; pkTick(); } }, 1000);
+    }
+    function renderBayar(){
+      const c = biaya(pk.veh, pk.min);
+      $('layarbayar').innerHTML = `<div class="card pad" style="text-align:center">
+          <div class="xs">${pk.loc}, ${pk.veh === 'motor' ? 'sepeda motor' : 'mobil'}</div>
+          <div class="big">${fmt(c)}</div><div class="s">${Math.floor(pk.min / 60)} jam ${pk.min % 60} menit, tarif tingkat 1</div></div>
+        <div class="card">
+          <div class="opt tap${pk.m === 'saldo' ? ' on' : ''}" data-act="pkM" data-m="saldo"><span class="rd"></span><div class="grow t" style="font-size:13px">Saldo akun</div><span class="xs saldoTxt">${fmt(saldo)}</span></div>
+          <div class="opt tap${pk.m === 'qris' ? ' on' : ''}" data-act="pkM" data-m="qris"><span class="rd"></span><div class="grow t" style="font-size:13px">QRIS</div><span class="xs">Semua e-wallet dan bank</span></div></div>
+        <div style="margin:0 16px 12px"><div class="btn btn-red tap" data-act="pkPay">Bayar ${fmt(c)}</div></div>`;
+    }
+    function pkStop(){ pk.state = 'pay'; renderBayar(); openSheet('bayar'); }
+    function pkPay(){
+      const c = biaya(pk.veh, pk.min);
+      clearInterval(pk.timer); pk.state = 'done';
+      if (pk.m === 'saldo') setSaldo(-c);
+      addTrx(`Parkir ${pk.loc}`, `${pk.veh === 'motor' ? 'Motor' : 'Mobil'}, ${Math.floor(pk.min / 60)} jam ${pk.min % 60} menit${pk.m === 'qris' ? ', QRIS' : ''}`, -c);
+      $('pkPaid').textContent = fmt(c); $('pkPaidTx').textContent = pk.m === 'saldo' ? 'Dibayar dari saldo akun' : 'Dibayar dengan QRIS';
+      closeSheet(); pkView('pkDone'); toast('Parkir lunas. Struk tersimpan di riwayat transaksi.');
+    }
 
     function setTab(t){
       const L3 = $('layar3');
@@ -1003,9 +1213,25 @@
       if (el.dataset.back) return back();
       if (el.dataset.tabbtn) return setTab(el.dataset.tabbtn);
       if (el.dataset.veh) return setVeh(el.dataset.veh);
-      if (el.dataset.act === 'start') { toast('Panduan aktif. Kamu diberi tahu saat K4 Ekspres mendekati Terminal Batubulan.'); return; }
+      if (el.dataset.act === 'start') { if ($('layar3').querySelector('[data-tabbtn="pr"]').classList.contains('on')) { openTiket('PR1'); return; } toast('Panduan aktif. Kamu diberi tahu saat F2 mendekati Halte F2 Ketewel.'); return; }
       if (el.dataset.act === 'lama') { toast(el.dataset.name + ' adalah fitur yang sudah ada di aplikasi TMD. Mockup ini fokus pada fitur DEWATA+.'); return; }
-      if (el.dataset.act === 'riwayat') { toast('Riwayat 30 hari terakhir: 21 perjalanan, 9 kali parkir di PR1.'); return; }
+      if (el.dataset.act === 'riwayat') { renderRiwayat(); openSheet('riwayat'); return; }
+      if (el.dataset.act === 'tiket') { openTiket(el.dataset.pr); return; }
+      if (el.dataset.act === 'tkM') { tk.m = el.dataset.m; renderTiket(); return; }
+      if (el.dataset.act === 'tkBuy') {
+        if (tk.m === 'saldo') setSaldo(-6400);
+        addTrx(`Tiket Parkir + Bus ${tk.pr}`, `Parkir Rp2.000 dan bus Rp4.400${tk.m === 'qris' ? ', QRIS' : ''}`, -6400);
+        tk.st = 'beli'; renderTiket(); sheetBody.scrollTop = 0; toast('Tiket gabungan aktif. Satu QR untuk parkir dan bus.'); return; }
+      if (el.dataset.act === 'tkTap') {
+        setSaldo(2000); addTrx(`Parkir ${tk.pr} dikembalikan otomatis`, 'Tap pertama di bus', 2000);
+        tk.st = 'tap'; renderTiket(); toast('Tap berhasil. Rp2.000 parkir kembali ke saldo.'); return; }
+      if (el.dataset.loc) { pk.loc = el.dataset.loc; $('layar9').querySelectorAll('[data-loc]').forEach(x => x.classList.toggle('on', x === el)); return; }
+      if (el.dataset.pveh) { pk.veh = el.dataset.pveh; pkTarif(); return; }
+      if (el.dataset.act === 'pkStart') { pkStart(); return; }
+      if (el.dataset.act === 'pkStop') { pkStop(); return; }
+      if (el.dataset.act === 'pkM') { pk.m = el.dataset.m; renderBayar(); return; }
+      if (el.dataset.act === 'pkPay') { pkPay(); return; }
+      if (el.dataset.act === 'pkReset') { pk.state = 'form'; pkView('pkForm'); return; }
       if (el.dataset.pick) { pick(el); setTimeout(() => { if (el.dataset.tab) setTab(el.dataset.tab); go(el.dataset.go); }, 260); return; }
       if (el.dataset.tab) setTab(el.dataset.tab);
       if (el.dataset.go) go(el.dataset.go);
@@ -1020,9 +1246,10 @@
       {s:'1', el:card('#layar1 [data-go="3"]'), t:'Bus berikutnya', x:'Waktu tiba feeder dan K4 Ekspres di halte terdekat. K4 Ekspres datang sekitar tiap 4 menit di jam puncak.'},
       {s:'2', el:() => [...document.querySelectorAll('#layar2 .sg')], t:'Saran selalu berurutan', x:'Pertama tanpa kendaraan, kedua parkir di P&R halte asal, ketiga blok hijau di dalam kawasan, terakhir blok merah dengan tarif terjadwal. Jalan permukiman tidak pernah disarankan.'},
       {s:'3', tab:'pr', el:() => document.querySelector('#layar3 .trip[data-trip="pr"]'), t:'Satu perjalanan dari rumah', x:'Rangkaian lengkap dengan bus berikutnya di setiap simpul. Feeder tiba 2 menit sebelum bus utama, pindah di Ubung paling lama 3 menit.'},
-      {s:'4', el:card('#layar4 use[href="#i-p"]'), t:'Parkir dan naik bus (P&R)', x:'Sisa petak di PR1 dan PR2 terlihat sebelum berangkat. Parkir Rp2.000 dikembalikan sebagai potongan saat tap pertama hari itu.'},
+      {s:'4', el:card('#layar4 use[href="#i-p"]'), t:'Parkir + Bus dalam satu tiket', x:'Sisa petak PR1 dan PR2 terlihat sebelum berangkat. Tombol Parkir + Bus membuat satu QR untuk parkir dan bus. Parkir Rp2.000 dikembalikan otomatis saat tap pertama, jadi pulang pergi Rp8.800.'},
+      {s:'9', el:() => $('pkForm'), t:'Bayar parkir kawasan dari aplikasi', x:'Pilih lokasi resmi di kawasan dan jenis kendaraan, lalu lihat tarif berjalan. Selama parkir, aplikasi menunjukkan berapa yang bisa dihemat bila pindah ke bus.'},
       {s:'5', el:card('#tapRing'), t:'Satu tap untuk 90 menit', x:'Bayar Rp4.400 sekali, lalu bebas pindah antara feeder, K4 Ekspres, K3, K1, K2, dan sirkulator, termasuk dengan QRIS Scan. Pelajar, lansia, dan penyandang disabilitas Rp2.000.'},
-      {s:'5', el:card('#layar5 use[href="#i-wallet"]'), t:'Kredit mobilitas pegawai', x:'Pegawai kantor pemerintah yang datang tanpa kendaraan mendapat kredit perjalanan TMD.'},
+      {s:'5', el:card('#layar5 use[href="#i-wallet"]'), t:'Kredit mobilitas pegawai', x:'Untuk pegawai kantor pemerintah peserta pilot parkir pegawai. Setiap hari datang tanpa kendaraan, kredit bertambah, lalu dipakai untuk ongkos TMD.'},
       {sheet:'6', el:card('#layar6 use[href="#i-cal"]'), t:'Jadwal tarif parkir', x:'Tarif baru diumumkan paling lambat satu minggu sebelum berlaku, dan hanya naik bila layanan bus sudah terbukti membaik.'},
       {sheet:'7', el:() => document.querySelector('#layar7 .route').closest('.card'), t:'Uang parkir untuk bus', x:'Retribusi parkir kawasan dipakai untuk membiayai K4 Ekspres, feeder, sirkulator, dan K3 yang lebih rapat. Selesai, silakan coba sendiri.'},
     ];
